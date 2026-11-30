@@ -113,7 +113,9 @@ Statistics maintenance precreates months even when migrations or history retenti
 are disabled and moves affected DEFAULT rows. Stream maintenance retires
 acknowledged identities behind a durable replay floor. Orphan cleanup runs hourly
 with a 45-second budget and retries failures or interruptions after one minute by
-default. Each pass also deletes dashboard snapshot rows nobody has touched for
+default. Route deletion uses at most half of the budget, pages through route
+IDs, and resumes an unfinished pass at the next run. It skips routes an import
+is writing and rechecks owners and recent history before it deletes a route. Each pass also deletes dashboard snapshot rows nobody has touched for
 seven days, in batches of 500 under the dashboard admission lock.
 
 Obsolete latest-evidence cleanup evaluates at most
