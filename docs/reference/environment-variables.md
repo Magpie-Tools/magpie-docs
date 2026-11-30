@@ -270,7 +270,7 @@ Queue marker checks run every ten seconds. Missing state triggers PostgreSQL
 reconstruction; readiness is HTTP 503 after detection until completion.
 
 - `PROXY_ORPHAN_CLEAN_INTERVAL` / `PROXY_ORPHAN_CLEAN_INTERVAL_MINUTES` (default `60` minutes): delay after completed cleanup passes.
-- `PROXY_ORPHAN_CLEAN_MAX_RUN_DURATION` (default `45s`): pass budget; drain batches of 5,000 distinct route IDs per table.
+- `PROXY_ORPHAN_CLEAN_MAX_RUN_DURATION` (default `45s`): run budget; drain batches of 5,000 distinct route IDs per table. Route deletion uses at most half of it and examines up to 5,000 route IDs per page. An unfinished pass resumes at the next run, and routes an import is writing are left for the next pass.
 - `PROXY_ORPHAN_CLEAN_RETRY_INTERVAL` (default `1m`): delay after failed or interrupted passes, capped at the normal interval. Committed deletions are retained.
 
 ## Proxy statistics and timeline maintenance
