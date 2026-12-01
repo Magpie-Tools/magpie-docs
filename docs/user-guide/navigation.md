@@ -75,10 +75,11 @@ force a new proxy check.
 | `/global/checker` | Instance worker limits, cycle intervals, and defaults. |
 | `/global/scraper` | Instance scraping limits, interval, and robots policy. |
 | `/global/blacklist` | IP blacklist sources and blocked website policy. |
-| `/plugins` | Enrichment integrations. |
+| `/plugins` | Enrichment and discovery integrations. |
 | `/plugins/geolite` | GeoLite configuration. |
 | `/plugins/abuseipdb` | AbuseIPDB configuration. |
 | `/plugins/ipgeolocation` | IPGeolocation.io credentials, cache policy, and credit budget. |
+| `/plugins/searxng` | SearXNG source discovery: instance, target workspace, queries, limits, and pruning. |
 
 These pages require the global account `admin` role. A workspace owner does
 not automatically become an instance administrator. Conversely, an instance

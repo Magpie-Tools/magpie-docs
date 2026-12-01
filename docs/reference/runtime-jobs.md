@@ -98,6 +98,7 @@ query fan-out; fastest-route metadata loads after selecting the winners.
 - workspace invitation cleanup routine
 - workspace alert evaluation and incident-history cleanup routine
 - durable alert delivery routine for email, Slack, Discord, and webhooks
+- SearXNG source discovery routine (leader-elected; parked with no activity while the plugin is off)
 
 ## Leadership and coordination
 

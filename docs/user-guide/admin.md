@@ -77,6 +77,12 @@ These add location or reputation evidence when configured and available.
 They do not create a working proxy pool or replace checker validation.
 A hostname route can remain without IP enrichment even when its checks succeed.
 
+## Discover sources automatically
+
+Use `/plugins/searxng` to let a self-hosted SearXNG instance find new scrape
+sources for one admin-only workspace. See [SearXNG](searxng.md) for setup,
+pruning, and the stricter network rules that apply to discovered sources.
+
 ## API and operating limits
 
 `GET /api/global/settings` reads the current instance configuration;

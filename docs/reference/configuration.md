@@ -26,7 +26,7 @@ Default values come from `internal/config/default_settings.json` in
 - `scraper`
 - `proxy_limits`
 - `runtime`
-- `plugins`, including `geolite`, `abuseipdb`, and `ipgeolocation`
+- `plugins`, including `geolite`, `abuseipdb`, `ipgeolocation`, and `searxng`
 - `blacklist_timer`
 - `blacklist_sources`
 - `website_blacklist`
@@ -38,6 +38,18 @@ Default values come from `internal/config/default_settings.json` in
 range 1–100000), and `cache_hours` (default `168`, range 1–720). Security
 lookups require a budget of at least 3 credits. See
 [IPGeolocation.io](../user-guide/ipgeolocation.md) for billing and freshness.
+
+`plugins.searxng` has `enabled` (default `false`), `base_url`,
+`target_workspace_id`, `queries`, `engines`, `time_range` (`""`, `day`, `week`,
+`month`, or `year`; default `week`), `pages_per_query` (1–5, default `1`),
+`interval_minutes` (15–10080, default `360`), `max_active_sources` (1–1000,
+default `100`), `max_new_sources_per_run` (1–200, default `20`),
+`prune_empty_failures` (1–50, default `3`), `prune_after_hours` (1–720, default
+`48`), `cooldown_hours` (1–2160, default `168`), `auto_tag_ids` (tags of the
+target workspace, at most 20), and `request_timeout_ms` (1000–60000, default
+`15000`). Enabling requires a base URL, an admin-only target workspace, and at
+least one query. A save that omits `plugins.searxng` keeps the current values.
+See [SearXNG](../user-guide/searxng.md).
 
 ```json
 {
