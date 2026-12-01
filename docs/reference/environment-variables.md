@@ -398,6 +398,7 @@ depends on the container runtime and scheduler.
 | `FRONTEND` | `1.00` | `512M` | `0.25` | `128M` |
 | `POSTGRES` | `1.50` | `1G` | `0.50` | `256M` |
 | `REDIS` | `1.00` | `512M` | `0.25` | `128M` |
+| `SEARXNG` | `1.00` | `512M` | `0.10` | `128M` |
 
 Append `_CPU_LIMIT`, `_MEMORY_LIMIT`, `_CPU_RESERVATION`, or
 `_MEMORY_RESERVATION` to the prefix. For example, `BACKEND_MEMORY_LIMIT=2G`.
@@ -416,6 +417,11 @@ and performance-validation window.
 | `MAGPIE_BACKEND_TAG` | Shared tag fallback | Backend component version. |
 | `MAGPIE_FRONTEND_TAG` | Shared tag fallback | Frontend component version. |
 | `MAGPIE_IMAGE_TAG` | `latest` | Compatibility fallback when a component tag is unset. |
+| `SEARXNG_IMAGE` | `searxng/searxng` | Optional SearXNG image repository. |
+| `SEARXNG_TAG` | `latest` | Optional SearXNG image tag. |
+
+Set `COMPOSE_PROFILES=searxng` to start the optional SearXNG service with the
+stack. See [SearXNG](../user-guide/searxng.md).
 
 Keep component versions compatible. Record exact deployed tags or digests for
 recovery instead of relying on a moving `latest` tag.

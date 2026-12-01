@@ -87,6 +87,15 @@ Use these endpoints before enabling a source:
 
 If a source URL is present in website blacklist, save/check requests return validation errors.
 
+## Sources added by the SearXNG plugin
+
+An instance administrator can let the [SearXNG plugin](searxng.md) add sources
+to one admin-only workspace. They appear in the source list like any other
+source and can be removed by hand. The plugin removes them again when they stay
+empty or their proxies are all dead. It never removes sources you added
+yourself. Discovered sources are fetched from public addresses only, and
+proxies on private or reserved addresses found on them are dropped.
+
 ## Choose how a source is fetched
 
 Leave **Requires JavaScript** off for raw proxy lists and static HTML pages.

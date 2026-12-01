@@ -46,6 +46,42 @@ not the provider account balance. This endpoint reads local state and does not
 perform a provider lookup. Configure the plugin through the full global settings
 object's `plugins.ipgeolocation` field. See [IPGeolocation.io](../user-guide/ipgeolocation.md).
 
+## SearXNG plugin (admin)
+
+Configure the plugin through the global settings object's `plugins.searxng`
+field. A save that omits the field keeps the current plugin settings. Turning
+the plugin on, or changing its target workspace or tags, validates that the
+workspace is admin-only and owns the tags; failures return `400`. A blacklisted
+base URL is reported under `blocked_websites.searxng_base_url`. See
+[SearXNG](../user-guide/searxng.md).
+
+### `GET /api/plugins/searxng/status`
+
+Returns the saved configuration summary (`enabled`, `active`, `base_url`,
+`target_workspace_id`, `interval_minutes`, `max_active_sources`), the target
+workspace's `active_discovered_sources`, `pruned_discovered_sources`, and
+`in_cooldown_sources`, and the last run: `last_status` (`idle`, `success`,
+`partial`, `capped`, or `error`), `last_error`, `last_run_at`, `next_run_at`,
+`last_queries_run`, `last_candidates_found`, `last_sources_added`,
+`last_sources_pruned`, `total_sources_added`, and `total_sources_pruned`. It
+reads local state and does not contact SearXNG.
+
+### `POST /api/plugins/searxng/run`
+
+Starts a discovery run in the background with the saved settings and returns
+`202` with `{"status": "started"}`. Read the outcome from the status endpoint;
+`last_run_at` changes when the run finishes. Returns `400` when the plugin is
+not active, `409` when a run is already in progress on any backend, and `503`
+when the plugin service is not running.
+
+### `GET /api/plugins/searxng/workspaces`
+
+Lists the workspaces that qualify as a target, each with `id`, `name`,
+`personal`, and its proxy `tags` (`id`, `name`, `color`). A workspace qualifies
+when every member is an instance administrator and no unexpired invitation
+names a non-admin account. The requesting administrator does not need to be a
+member.
+
 ## `POST /api/global/proxies/requeue` (admin)
 
 Requires admin role. Makes every waiting proxy route due for a worker visit

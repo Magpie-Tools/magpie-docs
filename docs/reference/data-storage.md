@@ -30,6 +30,7 @@ Primary persistent store for:
 - proxy statistics and reputation snapshots
 - workspace-owned proxy tags and their managed-proxy assignments
 - scrape sources, workspace source settings, automatic-tag rules, and relations
+- SearXNG plugin state and discovered-source provenance (`searxng_states`, `searxng_discovered_sources`); `user_scrape_site.managed_by` marks plugin-managed subscriptions
 - rotating proxies
 
 Default Docker setup persists Postgres data via named volume `postgres_data`.
