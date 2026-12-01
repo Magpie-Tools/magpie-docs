@@ -29,6 +29,8 @@ images; it does not require Go or Angular build tools.
 | `postgres` | Durable resources and committed results. | Loopback `127.0.0.1:5434`. |
 | `redis` | Runtime queues, result handoff, coordination. | Loopback `127.0.0.1:8946`. |
 | `backend-volume-init` | One-time ownership repair for backend data/cache. | No application port; exits after success. |
+| `searxng` | Optional SearXNG instance for the [SearXNG plugin](../user-guide/searxng.md). Starts only with `COMPOSE_PROFILES=searxng`. | None; the backend uses `http://searxng:8080`. |
+| `searxng-config` | Writes the optional SearXNG settings before `searxng` starts. | No network; exits after success. |
 
 The backend also publishes rotating listener ports `20000-20100` over TCP and
 UDP. Use the specific allocated listener port for proxy clients. The UI and API
@@ -95,6 +97,7 @@ that exited with code zero is expected.
 | `redis_data` | Redis persistence, including append-only data. | Queued work, pending results, coordination/session state. |
 | `backend_data` | `settings.json` and generated JWT key when used. | Instance configuration and signing-key continuity. |
 | `backend_browser_cache` | Chromium cache. | Avoiding repeated browser downloads/cache setup. It can be recreated. |
+| `searxng_config`, `searxng_cache` | Optional SearXNG settings and cache. | Nothing; both are rewritten or rebuilt on start. |
 
 Compose prefixes actual volume names with the project name. Preserve that
 project selection during updates and restores. Container replacement retains
