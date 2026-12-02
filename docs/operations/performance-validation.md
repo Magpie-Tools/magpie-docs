@@ -124,8 +124,9 @@ startup readiness or replace the unchanged recovery, smoke and load gates.
 
 | Suite | Script | Default duration | Primary focus | Gate criteria |
 | --- | --- | --- | --- | --- |
-| Read-heavy | `scripts/perf/k6/read-path.js` | `30m` | proxy pages, filters, dashboard, GraphQL, proxy statistics reads | content checks, request coverage, latency, HTTP failures, and dropped arrivals |
-| Write-heavy | `scripts/perf/k6/write-path.js` | `30m` | sustained `POST /api/addProxies` ingestion | content checks, request coverage, latency, HTTP failures, and dropped arrivals |
+| Seed | `scripts/perf/k6/seed.js` | until the pool is imported | one import of the whole proxy pool before the start snapshot | every import valid and a proxy visible afterwards |
+| Read-heavy | `scripts/perf/k6/read-path.js` | `30m` | the UI's first-load requests: proxy list, filters, dashboard, viewer, check history | error budget, request coverage, latency, and dropped arrivals |
+| Write-heavy | `scripts/perf/k6/write-path.js` | `30m` | sustained `POST /api/addProxies` ingestion from the proxy pool | error budget, request coverage, latency, and dropped arrivals |
 | Mixed soak | `scripts/perf/k6/mixed-soak.js` | gate default `24h`; standalone script `2h` | long-running mixed reads + writes | per-scenario thresholds plus growth/drop budgets below |
 | Growth budget | `scripts/perf/assert-snapshot-delta.sh` | N/A | queue and DB growth across test window | queue/db deltas within configured limits |
 | Drop budget | `scripts/perf/check-drop-budget.sh` | N/A | proxy statistics queue drop protection | `dropped_total` must be less than or equal to configured budget |
@@ -139,17 +140,34 @@ cd scripts/perf
 ./run-gate.sh
 ```
 
-The default release gate runs 30-minute read and write suites plus a 24-hour
-mixed soak. It rejects shorter soaks, skipped drop checks and missing/empty log
-sources. For a short functional check, run `PERF_GATE_MODE=smoke ./run-gate.sh`.
-Smoke mode does not establish production capacity.
+The default release gate seeds the proxy pool, captures the start snapshot,
+then runs 30-minute read and write suites plus a 24-hour mixed soak. It rejects
+shorter soaks, skipped drop checks and missing/empty log sources. For a short
+functional check, run `PERF_GATE_MODE=smoke ./run-gate.sh`. Smoke mode does not
+establish production capacity.
 
-Every content check must pass. An HTTP 200 response containing GraphQL errors or
-malformed import/statistics data fails the command. Each scenario must make a
-request, and statistics scenarios require an existing proxy in the selected
-workspace. Missing proxies abort setup. They do not substitute a different
-workload. Dropped load iterations default to zero; `PERF_MAX_DROPPED_ITERATIONS`
-sets an explicit nonnegative count budget when the test plan permits drops.
+Each scenario has an error budget: 1% of requests for reads and 2% for imports.
+A request counts against it when any check fails, including an HTTP 200
+response with GraphQL errors or malformed import/statistics data. Each scenario
+must make a request, and statistics scenarios require an existing proxy in the
+selected workspace. Missing proxies abort setup. They do not substitute a
+different workload. Each scenario may drop at most
+`PERF_MAX_DROPPED_ITERATION_RATIO` (default `0.001`) of its scheduled arrivals,
+so short runs allow no drops.
+
+### Proxy pool
+
+Imports draw from a finite pool, and the gate imports the whole pool before its
+start snapshot. The suites' imports therefore repeat existing routes, and the
+queue growth budget measures growth from other sources. By default the pool
+holds 10,000 generated routes in the RFC 5737 documentation networks
+(`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`). These addresses are
+never routed on the public internet, so checks of these routes cannot reach a
+third-party host, and every one checks as dead. Set `PERF_PROXY_POOL_SIZE` to
+the route count you intend to measure, or set `PERF_PROXY_FIXTURE_FILE` to a
+file of controlled, reachable proxies on an isolated network. Seeding fails when
+no proxy is visible afterwards, for example because the blacklist rejected the
+pool.
 
 For full soak proof:
 
@@ -181,12 +199,15 @@ Tune these to your hardware/profile and enforce them in CI/CD.
 
 ## Authentication inputs {/* #inputs-for-auth */}
 
-Provide one of:
+Every suite in one gate run uses the same account. Provide one of:
 
 - `MAGPIE_TOKEN`
 - `MAGPIE_USER_EMAIL` and `MAGPIE_USER_PASSWORD`
 
-If credentials are missing and `MAGPIE_REGISTER_IF_MISSING=true`, the k6 harness auto-registers a user for test execution.
+Without either, `run-gate.sh` registers a new account with a random password
+and saves its credentials to `perf-account.env` in the artifact directory. This
+needs public registration, which the production Compose file disables; use a
+token there.
 
 ## Running with a local backend {/* #running-with-local-backend-no-backend-container */}
 
