@@ -87,31 +87,43 @@ status figures update when it finishes.
 
 | Setting | Default | Range | Meaning |
 | --- | --- | --- | --- |
-| Queries | Three proxy-list queries | 1–20, up to 256 characters each | Searches sent on every run, in SearXNG syntax. |
+| Queries | Five proxy-list queries | 1–20, up to 256 characters each | Searches sent on every run, in SearXNG syntax. |
 | Engines | Instance defaults | Up to 20 names | Comma-separated SearXNG engine names. |
-| Result age | Past week | Any time, day, week, month, year | SearXNG time range. |
-| Result pages | 1 | 1–5 | Result pages requested per query. |
+| Result age | Any time | Any time, day, week, month, year | SearXNG time range. |
+| Result pages | 2 | 1–5 | Result pages requested per query. |
+| Check robots.txt | On | On / Off | Check each candidate's `robots.txt` before subscribing it. Scheduled scrapes still follow the global scraper setting. |
 | Request timeout | 15 s | 1–60 s | Timeout for each SearXNG request. |
 | Run every | 360 min | 15–10,080 min | Time between scheduled runs. |
 | Source limit | 100 | 1–1,000 | Discovered sources kept at once. |
 | New sources per run | 20 | 1–200 | Sources added by one run at most. |
 | Empty or failed scrapes | 3 | 1–50 | Consecutive empty or failed scrapes before removal. |
 | Dead proxy grace period | 48 h | 1–720 h | Age after which a source whose proxies are all dead is removed. |
-| Cooldown | 168 h | 1–2,160 h | Time a removed URL is skipped before it can be added again. |
+| Cooldown | 168 h | 1–2,160 h | Time a removed or rejected URL is skipped before it can be tried again. |
 
 ## Which results become sources
 
-Each result URL is cleaned up before it is considered:
+Each result URL is expanded, cleaned up, and probed before it is subscribed:
 
-- GitHub, GitLab, and Pastebin viewer pages are rewritten to their raw text
-  URLs.
-- Media and binary files, social and video sites, and GitHub issue and
-  discussion pages are skipped.
+- GitHub and GitLab repository roots, folder trees, and multi-file Gists are
+  expanded into direct raw proxy-list file URLs (skipping metadata, badges, and
+  per-country subdirectories). Unexpandable repository and profile pages are
+  skipped. Set an optional `SEARXNG_GITHUB_TOKEN` (or `GITHUB_TOKEN`) backend
+  environment variable to raise the GitHub API rate limit; when rate-limited,
+  expansion falls back to raw links in the repository's `README.md`.
+- GitHub blob/raw pages, Gist pages (with commit hashes unpinned so updates are
+  followed), GitLab blob pages, and Pastebin paste pages are rewritten to their
+  raw text URLs.
+- Media, binary, markdown, and source-code files, social and video sites,
+  documentation/API-doc sites and paths, and GitHub issue or discussion pages
+  are skipped.
 - Private, loopback, and reserved addresses are skipped, even when
   `ALLOW_PRIVATE_NETWORK_EGRESS` is on.
-- URLs on the website blacklist are skipped.
-- URLs the workspace already subscribes to, or that are in cooldown, are
-  skipped.
+- URLs on the website blacklist, already subscribed by the workspace, or in
+  cooldown are skipped.
+- Remaining candidates are probed over strict-public HTTP (checking `robots.txt`
+  when **Check robots.txt** is on) and must produce at least three distinct
+  valid public IPv4 proxies. Candidates that fail probing enter cooldown
+  without taking up active source slots.
 
 A run adds at most **New sources per run**, and never more than the free room
 under the **Source limit**. When the limit is reached, the run only prunes and
@@ -126,7 +138,9 @@ sources you add yourself:
   when `ALLOW_PRIVATE_NETWORK_EGRESS` is on.
 - Proxies on private, loopback, or reserved addresses found on these pages are
   dropped before they reach the checker.
-- The website blacklist and the instance robots.txt setting apply as usual.
+- Pre-subscription probing follows the plugin's **Check robots.txt** setting;
+  scheduled scrapes follow the global scraper `robots.txt` setting and the
+  website blacklist as usual.
 
 If you also add the same URL by hand in a workspace, all workspaces share one
 fetch, so the stricter rules apply to it everywhere.
