@@ -92,7 +92,9 @@ be deleted at any time; the next dashboard request rebuilds them. Dashboard chec
 figures read `workspace_usage_periods`.
 
 `proxy_daily_checks`, `proxy_check_totals` and `proxy_daily_check_proxy_backfills`
-are no longer written or read. A later release drops them.
+are unused since v2.1.0. The migration in the next release deletes them. See
+[dropping the daily check counter tables](../getting-started/updating.md#dropping-the-daily-check-counter-tables)
+before updating several backends that share one database.
 
 `scrape_source_tags` stores each workspace source subscription's automatic tag
 selection. Its rules reference the existing workspace tag catalog. Source or tag
