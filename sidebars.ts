@@ -5,10 +5,10 @@ const sidebars: SidebarsConfig = {
     'intro',
     {
       type: 'category',
-      label: 'Learn Magpie',
+      label: 'Learn Maglane',
       link: {type: 'doc', id: 'learn/index'},
       items: [
-        'learn/how-magpie-works',
+        'learn/how-maglane-works',
         'learn/first-proxy',
         'learn/automate-a-pool',
         'learn/observe-and-troubleshoot',
@@ -24,6 +24,7 @@ const sidebars: SidebarsConfig = {
         'getting-started/first-login',
         'getting-started/local-development',
         'getting-started/updating',
+        'getting-started/upgrade-to-maglane',
       ],
     },
     {

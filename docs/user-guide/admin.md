@@ -23,7 +23,7 @@ Global defaults seed new workspace settings. Editing those defaults is not a
 replacement for editing existing workspaces' saved checker profiles.
 
 Administrators do not set a check or scrape interval. They set how many checks
-and scrapes a workspace may use per month. Magpie derives each workspace's
+and scrapes a workspace may use per month. Maglane derives each workspace's
 cadence from that, unless the workspace's operators choose a fixed interval,
 which then runs until the allowance is used up (see
 [Check and scrape allowances](./workspaces.md#check-and-scrape-allowances)).
@@ -59,7 +59,7 @@ There are two separate controls:
 | Proxy IP blacklist | Literal IPv4/IPv6 addresses and CIDR ranges from configured lists | Filters literal IP proxy routes. |
 | Website blacklist | Configured website policy for sources, judges, and other URL settings | Rejects blocked URLs and can remove existing blocked workspace relations. |
 
-Hostname proxy routes keep their DNS name as identity. Magpie does not resolve
+Hostname proxy routes keep their DNS name as identity. Maglane does not resolve
 provider hostnames into stored IP identities for IP blacklist matching,
 GeoLite, or AbuseIPDB.
 

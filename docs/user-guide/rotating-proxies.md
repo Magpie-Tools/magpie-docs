@@ -1,6 +1,6 @@
 # Rotating Proxies
 
-Rotating proxies let you expose stable listener endpoints while Magpie rotates upstream proxies from your healthy pool.
+Rotating proxies let you expose stable listener endpoints while Maglane rotates upstream proxies from your healthy pool.
 
 For a guided setup and curl request, follow
 [your first proxy workflow](../learn/first-proxy.md#5-create-a-rotating-listener).

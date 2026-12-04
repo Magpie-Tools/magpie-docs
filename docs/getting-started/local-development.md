@@ -9,27 +9,27 @@
 
 The application components are maintained in separate repositories:
 
-- `magpie-backend`: Go `1.27.4`
-- `magpie-frontend`: Angular `21`, Spartan UI, Tailwind CSS `4`; use the exact dependency versions in `package.json` and the lockfile.
-- `magpie-docs`: Docusaurus on Node.js `22.12+`
+- `maglane-backend`: Go `1.27.4`
+- `maglane-frontend`: Angular `21`, Spartan UI, Tailwind CSS `4`; use the exact dependency versions in `package.json` and the lockfile.
+- `maglane-docs`: Docusaurus on Node.js `22.12+`
 
 Clone the repositories as siblings so commands and tooling have a predictable
 workspace:
 
 ```bash
-mkdir magpie-workspace
-cd magpie-workspace
-git clone https://github.com/Magpie-Tools/magpie.git
-git clone https://github.com/Magpie-Tools/magpie-backend.git
-git clone https://github.com/Magpie-Tools/magpie-frontend.git
-git clone https://github.com/Magpie-Tools/magpie-website.git
-git clone https://github.com/Magpie-Tools/magpie-docs.git
+mkdir maglane-workspace
+cd maglane-workspace
+git clone https://github.com/maglane-io/maglane.git
+git clone https://github.com/maglane-io/maglane-backend.git
+git clone https://github.com/maglane-io/maglane-frontend.git
+git clone https://github.com/maglane-io/maglane-website.git
+git clone https://github.com/maglane-io/maglane-docs.git
 ```
 
 ## Start infrastructure
 
 ```bash
-cd magpie
+cd maglane
 cp .env.example .env
 # Set PROXY_ENCRYPTION_KEY in .env.
 docker compose up -d postgres redis
@@ -39,13 +39,13 @@ docker compose up -d postgres redis
 
 The backend loads `.env` from its own working directory. The distribution's
 `.env` is not automatically loaded by a Go process in the sibling repository.
-Create `magpie-backend/.env` in your editor with the matching values:
+Create `maglane-backend/.env` in your editor with the matching values:
 
 ```dotenv
 DB_HOST=127.0.0.1
 DB_PORT=5434
-DB_NAME=magpie
-DB_USERNAME=magpie_user
+DB_NAME=maglane
+DB_USERNAME=maglane_user
 DB_PASSWORD=replace-with-the-distribution-database-password
 DB_SSLMODE=disable
 REDIS_URL=redis://127.0.0.1:8946
@@ -61,9 +61,9 @@ The host ports differ from container ports: local processes use PostgreSQL
 Migrate from the backend repository before the first normal start:
 
 ```bash
-cd ../magpie-backend
-go run ./cmd/magpie --migrate-only
-go run ./cmd/magpie
+cd ../maglane-backend
+go run ./cmd/maglane --migrate-only
+go run ./cmd/maglane
 ```
 
 Backend defaults to port `5656`.
@@ -73,7 +73,7 @@ For the runtime reading path, open [backend internals](../backend/index.md).
 ## Run frontend
 
 ```bash
-cd ../magpie-frontend
+cd ../maglane-frontend
 npm ci
 npm run start
 ```
@@ -103,25 +103,25 @@ Stop every backend connected to this database before resetting. For a local
 Preview the affected accounts, workspaces, and route counts, then apply:
 
 ```bash
-cd magpie
+cd maglane
 ./scripts/seed-dev-data.sh --dry-run
 ./scripts/seed-dev-data.sh --reset
 ```
 
-The script uses the sibling `magpie-backend` repository and its `.env`. Set
-`MAGPIE_BACKEND_REPO` if it lives elsewhere. You can also run the command
-directly from `magpie-backend` with `go run ./cmd/seed-dev-data`.
+The script uses the sibling `maglane-backend` repository and its `.env`. Set
+`MAGLANE_BACKEND_REPO` if it lives elsewhere. You can also run the command
+directly from `maglane-backend` with `go run ./cmd/seed-dev-data`.
 
-On a fresh database, run `go run ./cmd/magpie --migrate-only` from the backend
-repository first. Set `MAGPIE_DEV_PASSWORD` for the accounts being created.
+On a fresh database, run `go run ./cmd/maglane --migrate-only` from the backend
+repository first. Set `MAGLANE_DEV_PASSWORD` for the accounts being created.
 It must satisfy the normal password policy. You can read it without including
 it in shell history:
 
 ```bash
-read -rs -p 'Development account password: ' MAGPIE_DEV_PASSWORD
-export MAGPIE_DEV_PASSWORD
+read -rs -p 'Development account password: ' MAGLANE_DEV_PASSWORD
+export MAGLANE_DEV_PASSWORD
 ./scripts/seed-dev-data.sh --reset
-unset MAGPIE_DEV_PASSWORD
+unset MAGLANE_DEV_PASSWORD
 ```
 
 The default dataset contains:
@@ -159,8 +159,8 @@ before starting a backend.
 Start the backend with fixture mode enabled:
 
 ```bash
-cd ../magpie-backend
-DEVELOPMENT_FIXTURES=true go run ./cmd/magpie
+cd ../maglane-backend
+DEVELOPMENT_FIXTURES=true go run ./cmd/maglane
 ```
 
 You can put `DEVELOPMENT_FIXTURES=true` in the backend's local `.env` so it
@@ -185,11 +185,11 @@ fixture mode disabled.
 ## Common dev commands
 
 ```bash
-cd ../magpie-backend
+cd ../maglane-backend
 go test ./...
 ```
 
 ```bash
-cd ../magpie-frontend
+cd ../maglane-frontend
 npm test
 ```

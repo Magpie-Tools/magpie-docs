@@ -109,7 +109,7 @@ stores monthly active/peak routes, check attempts, and reserved managed-traffic
 meters. Rotator request and payload-byte deltas are flushed to these rows in
 batches. Membership rows never contain capacity.
 
-`workspace_invitations` contains only live, account-bound offers. Each row stores the workspace, recipient account, requested access, expiry, notification state, and an inviter email snapshot. The inviter foreign key is nullable so the workspace can continue to manage the invitation after the inviter leaves. Acceptance, decline, revoke, and expiry cleanup delete the row; Magpie does not retain invitation history.
+`workspace_invitations` contains only live, account-bound offers. Each row stores the workspace, recipient account, requested access, expiry, notification state, and an inviter email snapshot. The inviter foreign key is nullable so the workspace can continue to manage the invitation after the inviter leaves. Acceptance, decline, revoke, and expiry cleanup delete the row; Maglane does not retain invitation history.
 
 The durable email outbox carries optional invitation notifications independently of invitation persistence. Outbox delivery state never controls whether an invitation can be accepted.
 
@@ -126,6 +126,10 @@ Used for:
 - queue/sync behavior across routines
 - runtime distribution features
 - leadership lock coordination
+
+Runtime keys and channels use the `maglane:` prefix. Proxy queue keys use
+`proxy:` and `proxy_queue*`. See [Upgrade to Maglane](../getting-started/upgrade-to-maglane.md)
+for the migration order across backend instances.
 
 Current queue payloads identify active workspace associations. Readers remain
 compatible with legacy user-ID payloads during migration. Pausing or archiving

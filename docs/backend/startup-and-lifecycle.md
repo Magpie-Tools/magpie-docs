@@ -5,7 +5,7 @@ description: Follow app.Run, bootstrap, readiness, migrations, queue recovery, a
 
 # Startup and shutdown
 
-`cmd/magpie/main.go` calls `app.Run`. The application loads `.env`, parses flags,
+`cmd/maglane/main.go` calls `app.Run`. The application loads `.env`, parses flags,
 chooses production policy, validates secrets and optional email configuration,
 then prepares runtime services. The API opens after bootstrap setup returns.
 Some setup work continues in the background.
@@ -43,7 +43,7 @@ flowchart TD
 ```
 
 The diagram groups related steps. Read
-[`bootstrap.Setup`](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/bootstrap/setup.go)
+[`bootstrap.Setup`](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/bootstrap/setup.go)
 for the exact order. Settings load before queue interval synchronization starts,
 so a placeholder interval cannot overwrite the configured interval in Redis.
 
@@ -151,8 +151,8 @@ right response to a readiness failure.
 
 </details>
 
-Read the source: [application lifecycle](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/app.go),
-[ordered shutdown](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/bootstrap/lifecycle.go),
-and [probe handlers](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/server/route_health_handler.go).
+Read the source: [application lifecycle](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/app.go),
+[ordered shutdown](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/bootstrap/lifecycle.go),
+and [probe handlers](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/server/route_health_handler.go).
 
 Next: [API requests and workspace ownership](api-and-workspaces.md).

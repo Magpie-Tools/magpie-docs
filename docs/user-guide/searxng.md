@@ -21,7 +21,7 @@ Public SearXNG instances usually turn JSON off, so run your own.
 
 ### With the bundled Compose service
 
-The Magpie Compose file includes an optional SearXNG service. It is off unless
+The Maglane Compose file includes an optional SearXNG service. It is off unless
 you turn on its profile:
 
 1. Add `COMPOSE_PROFILES=searxng` to the `.env` file next to
@@ -36,7 +36,7 @@ turn off the rate limiter and image proxy, and pick a new secret key on each
 start. They are rewritten every time the stack starts, so edits made inside the
 container do not last. To customize SearXNG, run your own instance instead.
 
-The update helpers pull the SearXNG image together with Magpie's while the
+The update helpers pull the SearXNG image together with Maglane's while the
 profile is set. Pin a release with `SEARXNG_TAG` if you prefer; SearXNG
 publishes date-based tags. Resource limits use the `SEARXNG` prefix described
 in [environment variables](../reference/environment-variables.md).

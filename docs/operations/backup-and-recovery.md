@@ -4,7 +4,7 @@ description: Make and rehearse a coordinated PostgreSQL, Redis, configuration, a
 
 # Backup and recovery
 
-A recoverable Magpie backup contains matching PostgreSQL and Redis state plus
+A recoverable Maglane backup contains matching PostgreSQL and Redis state plus
 the configuration and keys that interpret it. A database dump alone leaves out
 queue schedules, stream progress, and session revocations.
 
@@ -249,7 +249,7 @@ your recovery time objective. Use those measurements to choose backup frequency
 and retention.
 
 The distribution repository's
-[`isolated rehearsal`](https://github.com/Magpie-Tools/magpie/tree/master/scripts/recovery)
+[`isolated rehearsal`](https://github.com/maglane-io/maglane/tree/master/scripts/recovery)
 automates this procedure for disposable Linux Docker services. It stops writers,
 captures the coordinated bundle, removes its original volumes, restores fresh
 volumes, and verifies stored state plus application behavior. Its default dataset

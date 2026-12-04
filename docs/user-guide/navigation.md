@@ -1,8 +1,8 @@
 ---
-description: "Find each Magpie screen by task and understand which workspace and administrator permissions it needs."
+description: "Find each Maglane screen by task and understand which workspace and administrator permissions it needs."
 ---
 
-# Find your way around Magpie
+# Find your way around Maglane
 
 The top-bar workspace selector determines which proxies, sources, settings,
 rotators, and alerts you see. Check it first when a list looks empty or another
@@ -10,7 +10,7 @@ member sees different data. Your account and invitation inbox span workspaces.
 
 Open the bell in the top right to see your five most recent notifications,
 newest first. It combines pending workspace invitations, incidents in the
-selected workspace, and Magpie releases. The order uses the invitation's creation
+selected workspace, and Maglane releases. The order uses the invitation's creation
 time, the incident's opening time, or the release's publication time.
 
 The badge counts unread items among those five notifications. Unread rows have a

@@ -4,7 +4,7 @@ description: "Query workspace data and save settings with GraphQL examples, sche
 
 # GraphQL API
 
-GraphQL lets a client choose related fields in one request. Magpie exposes
+GraphQL lets a client choose related fields in one request. Maglane exposes
 workspace reads and a settings mutation through it. Use REST for resource
 operations such as imports, lifecycle changes, source management, invitations,
 and listener creation. The two APIs share authentication and workspace access.

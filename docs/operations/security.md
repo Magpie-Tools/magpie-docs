@@ -1,10 +1,10 @@
 ---
-description: Understand Magpie's secret storage, Redis trust boundary, account and workspace authorization, and production network controls.
+description: Understand Maglane's secret storage, Redis trust boundary, account and workspace authorization, and production network controls.
 ---
 
 # Security
 
-Magpie holds proxy credentials and can make outbound network requests. Protect
+Maglane holds proxy credentials and can make outbound network requests. Protect
 the services that store those credentials, restrict who can change operational
 settings, and control where backend traffic can go. The
 [deployment guide](./deployment.md) turns these boundaries into a running stack.
@@ -28,7 +28,7 @@ changed queue payloads and adds decryption cost on dequeue. It does not encrypt
 all Redis data or replace network and storage controls. Measure the enabled
 profile at your target throughput before choosing it. See
 [queue internals](../backend/queue-and-leases.md) and the
-[backend ADR](https://github.com/Magpie-Tools/magpie-backend/blob/main/docs/adr/0002-keep-hot-proxy-credentials-plaintext-in-redis.md).
+[backend ADR](https://github.com/maglane-io/maglane-backend/blob/main/docs/adr/0002-keep-hot-proxy-credentials-plaintext-in-redis.md).
 
 ## Keep secrets stable and recoverable
 

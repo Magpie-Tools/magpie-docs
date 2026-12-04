@@ -25,13 +25,13 @@ Accepted formats include:
 - Prefix credentials: `user:pass@host:port`
 - Suffix credentials: `host:port@user:pass`
 
-Invalid entries are counted and returned in response statistics. Magpie lowercases DNS hostnames, removes a trailing root dot, and converts internationalized names to their ASCII form so equivalent names share one route identity.
+Invalid entries are counted and returned in response statistics. Maglane lowercases DNS hostnames, removes a trailing root dot, and converts internationalized names to their ASCII form so equivalent names share one route identity.
 
 One workspace association consumes one active-route unit. If an import exceeds
-a finite workspace capacity limit, Magpie still stores the overflow managed
+a finite workspace capacity limit, Maglane still stores the overflow managed
 proxies but marks them paused. Existing routes are never displaced or deleted.
 
-IPv6 literals must use brackets when a port is present. Proxy scraping remains IPv4-only and does not import hostnames. A provider hostname remains one route when its DNS answers change. Magpie checks it through normal DNS resolution, but IP blacklists, GeoLite, and AbuseIPDB apply only to routes entered as literal IP addresses.
+IPv6 literals must use brackets when a port is present. Proxy scraping remains IPv4-only and does not import hostnames. A provider hostname remains one route when its DNS answers change. Maglane checks it through normal DNS resolution, but IP blacklists, GeoLite, and AbuseIPDB apply only to routes entered as literal IP addresses.
 
 ## Estimated proxy type
 
@@ -39,7 +39,7 @@ The optional [IPGeolocation.io plugin](ipgeolocation.md) can replace local
 country and network-type estimates with cached provider data. Proxy details
 show its lookup time and available network and security fields.
 
-With GeoLite enabled, Magpie estimates the network type of a route's literal IP
+With GeoLite enabled, Maglane estimates the network type of a route's literal IP
 address. Known hosting ASNs take precedence over organization-name heuristics
 and reverse DNS. A hosting classification stays **Datacenter** even when its
 reverse hostname contains residential-looking words.

@@ -130,7 +130,7 @@ Open `/rotating` and create a rotator:
 4. Start without reputation or uptime restrictions so you can verify basic
    eligibility. You can narrow the pool after that works.
 5. Enable listener authentication and choose dedicated client credentials.
-   These credentials protect access to Magpie's listener; they are different
+   These credentials protect access to Maglane's listener; they are different
    from credentials for an upstream proxy.
 
 Record the allocated listener address and port. Compose publishes

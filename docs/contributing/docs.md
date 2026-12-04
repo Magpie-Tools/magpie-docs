@@ -1,6 +1,6 @@
 # Documentation maintenance
 
-Docs live in the `magpie-docs` repository. When documentation accompanies a
+Docs live in the `maglane-docs` repository. When documentation accompanies a
 change in another repository, cross-link the pull requests.
 
 ## Local docs development

@@ -105,7 +105,7 @@ the number of checks per cycle, from which an automatic cadence is computed.
 
 ## The default queue path has a deliberate cost boundary
 
-Magpie checks millions of routes repeatedly. It keeps work that belongs to
+Maglane checks millions of routes repeatedly. It keeps work that belongs to
 import or settings changes out of routine queue maintenance.
 
 | Queue operation | Current default behavior |
@@ -144,9 +144,9 @@ stored hash while scheduling routine checks.
 
 </details>
 
-Read the source: [queue implementation](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/queue/proxy/proxy_queue.go),
-[claim script](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/queue/proxy/pop.lua),
-[completion script](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/queue/proxy/complete.lua),
-and [Redis credential ADR](https://github.com/Magpie-Tools/magpie-backend/blob/main/docs/adr/0002-keep-hot-proxy-credentials-plaintext-in-redis.md).
+Read the source: [queue implementation](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/queue/proxy/proxy_queue.go),
+[claim script](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/queue/proxy/pop.lua),
+[completion script](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/queue/proxy/complete.lua),
+and [Redis credential ADR](https://github.com/maglane-io/maglane-backend/blob/main/docs/adr/0002-keep-hot-proxy-credentials-plaintext-in-redis.md).
 
 Next: [the checker](checker.md).

@@ -3,12 +3,12 @@
 For a guided explanation with checkpoints and source links, read
 [backend internals](../backend/index.md). This page is the short system reference.
 
-Magpie is a multi-component system:
+Maglane is a multi-component system:
 
-- Go `1.27.4` API server (`internal/app/server` in `magpie-backend`)
-- background job routines (`internal/jobs/*` in `magpie-backend`)
-- rotating proxy listener manager (`internal/rotatingproxy` in `magpie-backend`)
-- Angular `21` frontend (`src/app` in `magpie-frontend`)
+- Go `1.27.4` API server (`internal/app/server` in `maglane-backend`)
+- background job routines (`internal/jobs/*` in `maglane-backend`)
+- rotating proxy listener manager (`internal/rotatingproxy` in `maglane-backend`)
+- Angular `21` frontend (`src/app` in `maglane-frontend`)
 
 ```mermaid
 flowchart TD

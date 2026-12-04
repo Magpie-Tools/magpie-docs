@@ -1,5 +1,5 @@
 ---
-description: Deploy Magpie with explicit network boundaries, production settings, migrations, persistent volumes, and graceful shutdown.
+description: Deploy Maglane with explicit network boundaries, production settings, migrations, persistent volumes, and graceful shutdown.
 ---
 
 # Deployment
@@ -13,8 +13,8 @@ stack into an operated service.
 
 | Situation | Starting point | What you must decide |
 | --- | --- | --- |
-| Trying Magpie on your own computer | Base `docker-compose.yml` | Strong secrets, persistent data, and who can reach port 5050. |
-| A team accesses Magpie over HTTPS | Base file plus `docker-compose.production.yml` | Ingress/TLS, exact browser origin, registration policy, monitoring, and backups. |
+| Trying Maglane on your own computer | Base `docker-compose.yml` | Strong secrets, persistent data, and who can reach port 5050. |
+| A team accesses Maglane over HTTPS | Base file plus `docker-compose.production.yml` | Ingress/TLS, exact browser origin, registration policy, monitoring, and backups. |
 | Multiple backend instances | Shared PostgreSQL and Redis plus custom deployment configuration | Shared secrets and queue settings, unique instance identities, listener routing, and coordinated upgrades. |
 
 The production overlay enables strict validation, disables public registration
@@ -59,8 +59,8 @@ installation can persist it in `.env`:
 
 ```dotenv
 COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml
-COMPOSE_PROJECT_NAME=magpie-production
-MAGPIE_ENV=production
+COMPOSE_PROJECT_NAME=maglane-production
+MAGLANE_ENV=production
 ```
 
 Use `;` as the file separator on Windows. Add custom overlays to the list.
@@ -88,7 +88,7 @@ variables that need explicit forwarding into a container.
 
 ## Migrate, then start
 
-Run from the `magpie` distribution directory with the selected `.env` and files.
+Run from the `maglane` distribution directory with the selected `.env` and files.
 For a fresh installation:
 
 ```bash
@@ -141,9 +141,9 @@ Set each backend's identity:
 
 | Variable | Purpose |
 | --- | --- |
-| `MAGPIE_INSTANCE_ID` | Stable, unique instance ID. |
-| `MAGPIE_INSTANCE_NAME` | Label displayed in the UI. |
-| `MAGPIE_INSTANCE_REGION` | Region displayed for listener placement. |
+| `MAGLANE_INSTANCE_ID` | Stable, unique instance ID. |
+| `MAGLANE_INSTANCE_NAME` | Label displayed in the UI. |
+| `MAGLANE_INSTANCE_REGION` | Region displayed for listener placement. |
 
 Each instance reconciles its rotating listeners, by default every ten seconds.
 `ROTATING_PROXY_SYNC_INTERVAL_SECONDS` changes that interval. Client traffic
@@ -184,10 +184,10 @@ longer than the sum of `SERVER_SHUTDOWN_TIMEOUT_SECONDS` and
 entries can replay; a failed in-memory statistics flush has no durable recovery.
 
 For a backend image release, run the disposable startup regression from the
-`magpie` repository:
+`maglane` repository:
 
 ```bash
-scripts/validate-container-startup.sh kuuchen/magpie-backend:YOUR_TAG
+scripts/validate-container-startup.sh maglane/backend:YOUR_TAG
 ```
 
 It verifies fresh production volumes, repair of old root ownership, persistent

@@ -17,7 +17,7 @@ workspace behavior. The [API and ownership chapter](../backend/api-and-workspace
 explains why these owners differ.
 
 Default values come from `internal/config/default_settings.json` in
-`magpie-backend`.
+`maglane-backend`.
 
 ## Top-level sections
 
@@ -79,7 +79,7 @@ See [SearXNG](../user-guide/searxng.md).
 
 `checker.monthly_checks_per_workspace` (default `1500000`) and
 `scraper.monthly_scrapes_per_workspace` (default `3000`) are the monthly
-allowances of every workspace that has none of its own. Magpie derives each
+allowances of every workspace that has none of its own. Maglane derives each
 workspace's check and scrape cadence from them, so there is no interval
 setting. A missing or `0` value falls back to the default. See
 [Check and scrape allowances](../user-guide/workspaces.md#check-and-scrape-allowances).

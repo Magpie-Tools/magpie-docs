@@ -27,7 +27,7 @@ selected during your first exercise.
 | Scrape sources, `/scraper` | Discover routes from webpages. |
 | Rotating proxies, `/rotating` | Create listener ports for your applications. |
 
-An empty dashboard before importing or scraping is expected. Magpie does not
+An empty dashboard before importing or scraping is expected. Maglane does not
 ship a guaranteed working proxy pool. Start with
 [your first proxy workflow](../learn/first-proxy.md), then add automation.
 

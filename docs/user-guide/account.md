@@ -16,7 +16,7 @@ administrator. Production installations disable public registration and
 first-admin bootstrap by default; follow [first login](../getting-started/first-login.md)
 when setting up a server.
 
-Magpie trims and lowercases email identities. A different capitalization of
+Maglane trims and lowercases email identities. A different capitalization of
 your email is not a second account. Registration creates an initial personal
 workspace with you as owner and billing administrator.
 
@@ -51,7 +51,7 @@ sequenceDiagram
     accTitle: Password recovery
     accDescr: An accepted reset request queues optional email. The recipient uses its one-time link to save a new password, then signs in again.
     participant You
-    participant API as Magpie
+    participant API as Maglane
     participant Mail as Email outbox and SMTP
     You->>API: Request password recovery
     API-->>You: Generic accepted response
@@ -64,7 +64,7 @@ sequenceDiagram
 
 Reset links expire after 30 minutes by default and can be used once. Requesting
 a newer link replaces older outstanding recovery tokens. After a successful
-reset, Magpie removes remaining reset tokens and queues a confirmation email.
+reset, Maglane removes remaining reset tokens and queues a confirmation email.
 Session revocation depends on the configured Redis outage policy.
 
 Recovery requires the administrator to configure SMTP and `PUBLIC_APP_URL`.
@@ -82,7 +82,7 @@ preferences. Table-column choices are saved separately per member and workspace.
 
 Account deletion is permanent and requires your current password. Before doing
 it, open every shared workspace you own and transfer ownership to another
-member. Magpie returns `409` while you are the sole owner of a shared workspace.
+member. Maglane returns `409` while you are the sole owner of a shared workspace.
 
 Choose **Delete account**, read the consequences, and enter the current
 password in the confirmation dialog. Successful deletion signs you out,

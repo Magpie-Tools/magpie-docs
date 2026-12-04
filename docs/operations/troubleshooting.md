@@ -37,7 +37,7 @@ repair; those actions discard evidence and may remove recoverable work.
 ## `401 Unauthorized` on API calls
 
 1. Confirm the request includes `Authorization: Bearer <token>`. Use a current
-   token from the same Magpie installation.
+   token from the same Maglane installation.
 2. Sign in again. Logout, password changes, password resets, and deletion can
    revoke an older session.
 3. If every session failed after a restart, check whether the JWT signing secret
@@ -197,7 +197,7 @@ lifecycle states. Overflow routes can be stored as paused for capacity.
 
 ## The same proxy is checked every few seconds
 
-Check the workspace's check cadence on the **Workspace** page. Magpie derives
+Check the workspace's check cadence on the **Workspace** page. Maglane derives
 it from the monthly check allowance, and it is never shorter than one minute.
 Several protocol results can appear together within one cycle. Repeated
 successful results for the same protocol every second mean the route is being
@@ -273,7 +273,7 @@ npm run build
 `npm ci` replaces `node_modules` using `package-lock.json`. Keep the lockfile;
 deleting it changes the dependency graph and can hide the original problem.
 For backend failures, compare `go version` with the version declared in
-`magpie-backend/go.mod`, then rerun the failing command. See
+`maglane-backend/go.mod`, then rerun the failing command. See
 [Testing](../contributing/testing.md) for repository-specific checks.
 
 ## Sources stay empty or scraping stops

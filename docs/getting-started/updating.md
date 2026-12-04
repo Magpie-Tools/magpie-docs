@@ -1,5 +1,5 @@
 ---
-description: Update Magpie with the same Compose project, explicit migrations, verification, and a recoverable rollback plan.
+description: Update Maglane with the same Compose project, explicit migrations, verification, and a recoverable rollback plan.
 ---
 
 # Updating
@@ -8,8 +8,11 @@ An update replaces the application images and may change the database schema.
 Plan a short maintenance window. Keep a coordinated backup of PostgreSQL,
 Redis, configuration, and keys until the new version is verified.
 
-If you are installing Magpie for the first time, use
+If you are installing Maglane for the first time, use
 [Installation](./installation.md) instead.
+
+If your current installation still uses the Magpie name, read
+[Upgrade to Maglane](upgrade-to-maglane.md) before starting.
 
 ## Before you update
 
@@ -25,7 +28,7 @@ If you are installing Magpie for the first time, use
 
 ```mermaid
 flowchart TD
-    accTitle: Magpie update and recovery decisions
+    accTitle: Maglane update and recovery decisions
     accDescr: Take a coordinated backup, stop all backends, and run the new migration. Start and verify the new stack only after migration succeeds. A failed verification may require restoring the matching backups and previous images.
     A[Record versions and take a coordinated backup] --> B[Stop every backend instance]
     B --> C[Run new image with --migrate-only]
@@ -42,15 +45,15 @@ flowchart TD
 Frontend and backend images have separate version settings in `.env`:
 
 ```dotenv
-MAGPIE_BACKEND_IMAGE=kuuchen/magpie-backend
-MAGPIE_BACKEND_TAG=latest
-MAGPIE_FRONTEND_IMAGE=kuuchen/magpie-frontend
-MAGPIE_FRONTEND_TAG=latest
+MAGLANE_BACKEND_IMAGE=maglane/backend
+MAGLANE_BACKEND_TAG=latest
+MAGLANE_FRONTEND_IMAGE=maglane/frontend
+MAGLANE_FRONTEND_TAG=latest
 ```
 
 Pin immutable release tags for reproducible deployments. Select compatible
-frontend and backend releases and deploy them together. The legacy
-`MAGPIE_IMAGE_TAG` remains a shared fallback when a component tag is unset;
+frontend and backend releases and deploy them together.
+`MAGLANE_IMAGE_TAG` remains a shared fallback when a component tag is unset;
 an explicit component tag takes precedence. See
 [image version settings](../reference/environment-variables.md#component-images-and-versions)
 for the full reference.
@@ -58,19 +61,20 @@ for the full reference.
 ## Run the update helper
 
 For an installation created by the one-command installer, run the appropriate
-command from the directory containing `magpie/`. For a custom installation path,
-set `MAGPIE_INSTALL_DIR` to that path before running the command.
+command from the directory containing your installation. The helper looks for
+`maglane/` first, then `magpie/`. For a custom installation path, set
+`MAGLANE_INSTALL_DIR` to that path before running the command.
 
 ### macOS and Linux
 
 ```bash
-curl -fsSL https://magpie.tools/update.sh | bash
+curl -fsSL https://maglane.io/update.sh | bash
 ```
 
 ### Windows PowerShell
 
 ```powershell
-irm https://magpie.tools/update.ps1 | iex
+irm https://maglane.io/update.ps1 | iex
 ```
 
 For a Git checkout of the distribution repository, use its wrapper:
@@ -109,12 +113,12 @@ selection in `.env` before removing containers:
 ```dotenv
 COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml
 # Set this too if the installation uses a custom project name:
-# COMPOSE_PROJECT_NAME=magpie-production
+# COMPOSE_PROJECT_NAME=maglane-production
 ```
 
 Use `;` instead of `:` on Windows. Append custom overlays in their original
 order. Without an existing backend, helpers use Compose settings from the shell
-or `.env`, or the normal default files. `MAGPIE_ENV=production` also enables
+or `.env`, or the normal default files. `MAGLANE_ENV=production` also enables
 backend production defaults, but the file selection still determines mounts,
 ports, and other Compose behavior.
 
