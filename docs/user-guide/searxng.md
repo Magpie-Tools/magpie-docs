@@ -93,6 +93,7 @@ status figures update when it finishes.
 | Result pages | 2 | 1–5 | Result pages requested per query. |
 | Check robots.txt | On | On / Off | Check each candidate's `robots.txt` before subscribing it. Scheduled scrapes still follow the global scraper setting. |
 | Request timeout | 15 s | 1–60 s | Timeout for each SearXNG request. |
+| GitHub token | Empty | Optional, up to 512 characters | Optional personal access token sent only to `api.github.com` to raise repo, folder, and Gist expansion from 60 to 5,000 requests/hour. Falls back to `SEARXNG_GITHUB_TOKEN` / `GITHUB_TOKEN` when blank. |
 | Run every | 360 min | 15–10,080 min | Time between scheduled runs. |
 | Source limit | 100 | 1–1,000 | Discovered sources kept at once. |
 | New sources per run | 20 | 1–200 | Sources added by one run at most. |
@@ -107,9 +108,11 @@ Each result URL is expanded, cleaned up, and probed before it is subscribed:
 - GitHub and GitLab repository roots, folder trees, and multi-file Gists are
   expanded into direct raw proxy-list file URLs (skipping metadata, badges, and
   per-country subdirectories). Unexpandable repository and profile pages are
-  skipped. Set an optional `SEARXNG_GITHUB_TOKEN` (or `GITHUB_TOKEN`) backend
-  environment variable to raise the GitHub API rate limit; when rate-limited,
-  expansion falls back to raw links in the repository's `README.md`.
+  skipped. Configure an optional **GitHub token** in **Plugins → SearXNG** (or
+  set the `SEARXNG_GITHUB_TOKEN` / `GITHUB_TOKEN` backend environment variable
+  as a fallback) to raise the GitHub API rate limit from 60 to 5,000
+  requests/hour; when rate-limited, expansion falls back to raw links in the
+  repository's `README.md`.
 - GitHub blob/raw pages, Gist pages (with commit hashes unpinned so updates are
   followed), GitLab blob pages, and Pastebin paste pages are rewritten to their
   raw text URLs.
