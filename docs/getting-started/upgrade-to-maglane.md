@@ -27,7 +27,9 @@ The [updating guide](updating.md) covers backups and verification.
 - **Existing data.** Keep your `magpie/` folder, database, and `magpie_*` volumes.
   When absent from `.env`, the updaters set `DB_NAME=magpie` and
   `DB_USERNAME=magpie_user`. For Sentinel setups that relied on the old default,
-  the updaters pin `REDIS_MASTER_NAME=magpie-master`.
+  the updaters pin `REDIS_MASTER_NAME=magpie-master`. The updaters leave a
+  setting that is present but empty, such as `DB_NAME=`, unchanged, and it then
+  resolves to the new default. Set the old value explicitly before you update.
 - **Redis.** Upgrade all backend instances together. Stop every old instance
   before starting any new ones. The new backend migrates `magpie:` keys to
   `maglane:` once at startup and uses the new prefix for channels. Proxy
