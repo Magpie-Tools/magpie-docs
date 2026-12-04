@@ -1,19 +1,19 @@
 ---
 slug: /backend/
-title: Inside Magpie's backend
+title: Inside Maglane's backend
 description: A guided tour of the Go backend with architecture diagrams, code links, and a route traced through every stage.
 ---
 
-# Inside Magpie's backend
+# Inside Maglane's backend
 
 This section follows one route, `gateway.example.test:8080` with a fixed
-credential pair, through Magpie. You will see who owns it, where it waits,
+credential pair, through Maglane. You will see who owns it, where it waits,
 which requests a worker makes, when results become durable, and how a rotator
 uses them. You can follow the explanations without knowing Go. Code links
 and named functions let you inspect the implementation afterward.
 
 If proxy routes, workspaces, or judges are unfamiliar, begin with
-[How Magpie works](../learn/how-magpie-works.md).
+[How Maglane works](../learn/how-maglane-works.md).
 
 ## One process with several responsibilities
 
@@ -74,7 +74,7 @@ PostgreSQL commit is the durable check-result boundary. A successful upload,
 a completed network request, and Redis accepting a result are earlier stages
 with different guarantees.
 
-The [source walkthrough](https://github.com/Magpie-Tools/magpie-backend/blob/main/docs/architecture.md)
+The [source walkthrough](https://github.com/maglane-io/maglane-backend/blob/main/docs/architecture.md)
 provides a compact companion for developers. The public chapters explain the
 same contracts step by step.
 

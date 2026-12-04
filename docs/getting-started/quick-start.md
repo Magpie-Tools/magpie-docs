@@ -1,10 +1,10 @@
 # Quick start
 
-This guide starts a local Magpie installation. You will finish with the web
+This guide starts a local Maglane installation. You will finish with the web
 dashboard, a first account, and a readiness check. You do not need a source
 checkout of the backend or frontend.
 
-If you are new to proxies, read [How Magpie works](../learn/how-magpie-works.md)
+If you are new to proxies, read [How Maglane works](../learn/how-maglane-works.md)
 first. For a public server, follow [deployment](../operations/deployment.md)
 and its production bootstrap policy after learning the local workflow.
 
@@ -26,7 +26,7 @@ connect to the Docker daemon, start Docker before continuing.
 ## 1. Install and start the stack
 
 Run the command for your operating system from the parent directory where you
-want a new `magpie` folder. The installer asks for `PROXY_ENCRYPTION_KEY`,
+want a new `maglane` folder. The installer asks for `PROXY_ENCRYPTION_KEY`,
 generates database/JWT secrets, downloads the Compose files, runs migrations,
 and starts the containers. Save the encryption key somewhere safe and keep it
 stable across updates. It protects saved credentials and route identity.
@@ -34,17 +34,17 @@ stable across updates. It protects saved credentials and route identity.
 ### macOS/Linux
 
 ```bash
-curl -fsSL https://magpie.tools/install.sh | bash
+curl -fsSL https://maglane.io/install.sh | bash
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-irm https://magpie.tools/install.ps1 | iex
+irm https://maglane.io/install.ps1 | iex
 ```
 
 Both scripts are published from
-[`scripts/`](https://github.com/Magpie-Tools/magpie/tree/master/scripts) in
+[`scripts/`](https://github.com/maglane-io/maglane/tree/master/scripts) in
 the distribution repository whenever they change, so you can read them there
 before running them.
 
@@ -55,8 +55,8 @@ Use this route if you want to inspect the distribution files or set deployment
 values yourself. The commands below use a Bash-compatible shell.
 
 ```bash
-git clone https://github.com/Magpie-Tools/magpie.git
-cd magpie
+git clone https://github.com/maglane-io/maglane.git
+cd maglane
 cp .env.example .env
 # Open .env in your editor before running the next commands.
 # Replace PROXY_ENCRYPTION_KEY and DB_PASSWORD with strong unique values.
@@ -66,7 +66,7 @@ docker compose up -d
 
 The migration creates or updates database tables before normal workers start.
 `up -d` starts the services in the background. `JWT_SECRET` can stay blank for
-a single local instance; Magpie persists an automatically generated signing
+a single local instance; Maglane persists an automatically generated signing
 key in its backend data volume. See [installation](installation.md) for the
 secret and persistence details.
 
@@ -74,15 +74,15 @@ secret and persistence details.
 
 ## 2. Verify the running services
 
-From the installer directory or cloned `magpie` directory, run:
+From the installer directory or cloned `maglane` directory, run:
 
 ```bash
-cd magpie
+cd maglane
 docker compose ps
 curl --fail --show-error http://127.0.0.1:5656/readyz
 ```
 
-Skip `cd magpie` if you are already there after the manual commands. On Windows,
+Skip `cd maglane` if you are already there after the manual commands. On Windows,
 use `curl.exe` for this request if PowerShell aliases `curl` to another command.
 
 Expected result: backend, frontend, PostgreSQL, and Redis are running. The

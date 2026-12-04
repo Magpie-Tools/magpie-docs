@@ -37,7 +37,7 @@ Authorization: Bearer <token>
 X-Workspace-ID: 42
 ```
 
-If `X-Workspace-ID` is omitted, Magpie selects the membership marked as the account's default. If no membership is marked as default, it uses the earliest membership. A malformed ID returns `400`; an ID for which the account has no membership returns `403`.
+If `X-Workspace-ID` is omitted, Maglane selects the membership marked as the account's default. If no membership is marked as default, it uses the earliest membership. A malformed ID returns `400`; an ID for which the account has no membership returns `403`.
 
 The workspace-management endpoints use the `{id}` path value for authorization and do not require the selection header.
 
@@ -187,7 +187,7 @@ Requires viewer or higher. Marks the membership as the authenticated account's d
 
 ## Invitations
 
-Invitations are pending offers for existing Magpie accounts. They grant no workspace access before acceptance and do not use transferable bearer tokens.
+Invitations are pending offers for existing Maglane accounts. They grant no workspace access before acceptance and do not use transferable bearer tokens.
 
 ### `GET /api/workspaces/{id}/invitations`
 
@@ -219,7 +219,7 @@ Requires admin or owner. Lists non-expired outgoing invitations owned by the wor
 
 ### `POST /api/workspaces/{id}/invitations`
 
-Requires admin or owner. The email must identify an existing Magpie account that is not already a member. Owners can invite admins, operators, or viewers and can grant billing access. Admins can invite operators or viewers without billing access.
+Requires admin or owner. The email must identify an existing Maglane account that is not already a member. Owners can invite admins, operators, or viewers and can grant billing access. Admins can invite operators or viewers without billing access.
 
 ```json
 {
@@ -253,7 +253,7 @@ Returns `201` with an invitation response:
 
 There can be one pending invitation per workspace and recipient account. An unknown account returns `404`; an existing member or duplicate pending invitation returns `409`.
 
-If SMTP is configured, Magpie queues the invitation email after persistence. An enqueue failure does not roll back the invitation: the same `201` response includes a `warning` and `notification_status` is `failed`. If SMTP is not configured, no email is attempted and the invitation remains visible in the in-app inbox.
+If SMTP is configured, Maglane queues the invitation email after persistence. An enqueue failure does not roll back the invitation: the same `201` response includes a `warning` and `notification_status` is `failed`. If SMTP is not configured, no email is attempted and the invitation remains visible in the in-app inbox.
 
 ### `PATCH /api/workspaces/{id}/invitations/{invitationId}`
 
@@ -268,7 +268,7 @@ Requires admin or owner and replaces the role and billing flag.
 
 Owners can edit any pending invitation. Admins can edit only operator/viewer invitations that do not include billing access, and can keep them only as operator or viewer. Returns `200` in the same response shape as creation.
 
-Changing access does not renew `expires_at`. When SMTP is configured, an actual role or billing change queues an email with the subject `Your Magpie workspace invitation changed`. An unchanged request does not queue another email, and there is no resend endpoint.
+Changing access does not renew `expires_at`. When SMTP is configured, an actual role or billing change queues an email with the subject `Your Maglane workspace invitation changed`. An unchanged request does not queue another email, and there is no resend endpoint.
 
 ### `DELETE /api/workspaces/{id}/invitations/{invitationId}`
 

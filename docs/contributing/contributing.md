@@ -12,11 +12,11 @@ are unsure where a proxy workflow is implemented.
 
 | Repository | Changes it owns |
 | --- | --- |
-| [magpie](https://github.com/Magpie-Tools/magpie) | Compose, installation, updates, and release validation. |
-| [magpie-backend](https://github.com/Magpie-Tools/magpie-backend) | Go API, domain/storage, checker, scraper, jobs, listeners. |
-| [magpie-frontend](https://github.com/Magpie-Tools/magpie-frontend) | Angular UI and the frontend nginx image. |
-| [magpie-docs](https://github.com/Magpie-Tools/magpie-docs) | Learning paths, guides, references, and runbooks. |
-| [magpie-website](https://github.com/Magpie-Tools/magpie-website) | Public website. |
+| [maglane](https://github.com/maglane-io/maglane) | Compose, installation, updates, and release validation. |
+| [maglane-backend](https://github.com/maglane-io/maglane-backend) | Go API, domain/storage, checker, scraper, jobs, listeners. |
+| [maglane-frontend](https://github.com/maglane-io/maglane-frontend) | Angular UI and the frontend nginx image. |
+| [maglane-docs](https://github.com/maglane-io/maglane-docs) | Learning paths, guides, references, and runbooks. |
+| [maglane-website](https://github.com/maglane-io/maglane-website) | Public website. |
 
 Use that repository's default branch when creating your branch. The component
 repositories use `main`; the distribution repository uses `master`. Check the
@@ -32,7 +32,7 @@ remote default rather than assuming all repositories use the same name.
    or a failure boundary rather than repeating implementation details.
 4. Run the [checks for that area](testing.md). State when real-service tests
    skipped or a representative load test has not run.
-5. Update user-facing docs and deployment files when behavior changes how Magpie
+5. Update user-facing docs and deployment files when behavior changes how Maglane
    is operated. Link related pull requests across repositories.
 6. Describe the concrete before/after behavior and the validation in the PR.
    Include migration, compatibility, and rollback requirements when they apply.
@@ -65,5 +65,5 @@ isolated infrastructure rather than a running personal installation.
 
 ## License
 
-Magpie is distributed under AGPL-3.0. Review the owning repository's `LICENSE`
+Maglane is distributed under AGPL-3.0. Review the owning repository's `LICENSE`
 before contributing.

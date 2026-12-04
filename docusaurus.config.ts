@@ -3,8 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'Magpie Docs',
-  tagline: 'Documentation for Magpie, the self-hosted proxy manager',
+  title: 'Maglane Docs',
+  tagline: 'Documentation for Maglane, the self-hosted proxy manager',
   favicon: 'img/favicon.ico',
   headTags: [
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/svg+xml', href: '/docs/img/favicon.svg'}},
@@ -15,11 +15,11 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://magpie.tools',
+  url: 'https://maglane.io',
   baseUrl: '/docs/',
 
-  organizationName: 'Magpie-Tools',
-  projectName: 'magpie-docs',
+  organizationName: 'maglane-io',
+  projectName: 'maglane-docs',
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
@@ -31,6 +31,17 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
+
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/learn/how-magpie-works', to: '/learn/how-maglane-works'},
+        ],
+      },
+    ],
+  ],
 
   i18n: {
     defaultLocale: 'en',
@@ -44,7 +55,7 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/Magpie-Tools/magpie-docs/tree/main/',
+          editUrl: 'https://github.com/maglane-io/maglane-docs/tree/main/',
         },
         blog: false,
         theme: {
@@ -55,7 +66,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/magpie-social-card.jpg',
+    image: 'img/maglane-social-card.jpg',
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -91,16 +102,16 @@ const config: Config = {
       },
     },
     navbar: {
-      title: 'Magpie Docs',
+      title: 'Maglane Docs',
       logo: {
-        alt: 'Magpie Docs Logo',
-        src: 'img/magpie-logo.svg',
-        srcDark: 'img/magpie-logo-dark.svg',
+        alt: 'Maglane Docs Logo',
+        src: 'img/maglane-logo.svg',
+        srcDark: 'img/maglane-logo-dark.svg',
       },
       items: [
         {
           to: '/learn/',
-          label: 'Learn Magpie',
+          label: 'Learn Maglane',
           position: 'left',
         },
         {
@@ -109,7 +120,7 @@ const config: Config = {
           position: 'left',
         },
         {
-          href: 'https://github.com/Magpie-Tools',
+          href: 'https://github.com/maglane-io',
           label: 'GitHub',
           position: 'right',
         },
@@ -153,16 +164,16 @@ const config: Config = {
           items: [
             {
               label: 'Main Website',
-              href: 'https://magpie.tools',
+              href: 'https://maglane.io/',
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/Magpie-Tools',
+              href: 'https://github.com/maglane-io',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Magpie Contributors. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Maglane Contributors. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,

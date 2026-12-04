@@ -97,7 +97,7 @@ the service is not ready. Observability requests may need an
 `X-Observability-Token` when they do not arrive over a trusted loopback path.
 See [observability access](../operations/troubleshooting.md#403-forbidden-on-healthz-readyz-or-metrics).
 
-For a useful issue report, include the Magpie version, approximate timestamps,
+For a useful issue report, include the Maglane version, approximate timestamps,
 workspace and route IDs, current settings, and the first relevant error.
 Remove passwords, tokens, proxy credentials, and webhook targets from shared
 output. The [troubleshooting reference](../operations/troubleshooting.md) covers

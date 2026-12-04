@@ -26,7 +26,7 @@ sequenceDiagram
     accTitle: An API client's first workflow
     accDescr: A client signs in, discovers its workspace memberships, selects a workspace on resource requests, imports a route, and reads results after asynchronous checking.
     participant C as Your API client
-    participant A as Magpie API
+    participant A as Maglane API
     participant W as Background workers
     C->>A: POST /api/login
     A-->>C: token and global role
@@ -62,18 +62,18 @@ your token without echoing it into the terminal. Choose a workspace ID returned
 by your own installation:
 
 ```bash
-MAGPIE_ORIGIN=http://127.0.0.1:5656
-MAGPIE_WORKSPACE_ID=42
-read -rs -p 'Magpie bearer token: ' MAGPIE_TOKEN
+MAGLANE_ORIGIN=http://127.0.0.1:5656
+MAGLANE_WORKSPACE_ID=42
+read -rs -p 'Maglane bearer token: ' MAGLANE_TOKEN
 ```
 
 Then make a request:
 
 ```bash
 curl --silent --show-error --fail-with-body \
-  -H "Authorization: Bearer $MAGPIE_TOKEN" \
-  -H "X-Workspace-ID: $MAGPIE_WORKSPACE_ID" \
-  "$MAGPIE_ORIGIN/api/getProxyPage/1?pageSize=20"
+  -H "Authorization: Bearer $MAGLANE_TOKEN" \
+  -H "X-Workspace-ID: $MAGLANE_WORKSPACE_ID" \
+  "$MAGLANE_ORIGIN/api/getProxyPage/1?pageSize=20"
 ```
 
 These variables are client-side conveniences. They are not backend settings.

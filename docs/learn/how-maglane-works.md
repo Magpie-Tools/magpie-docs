@@ -1,9 +1,9 @@
 ---
-title: How Magpie works
-description: Proxies, judges, workspaces, and the services in a Magpie installation, explained from the beginning.
+title: How Maglane works
+description: Proxies, judges, workspaces, and the services in a Maglane installation, explained from the beginning.
 ---
 
-# How Magpie works
+# How Maglane works
 
 A proxy forwards network traffic for another program. Instead of opening a
 connection directly to a website, your program connects to the proxy and asks
@@ -29,9 +29,9 @@ Take `alice:secret@gateway.example.test:8080`:
 | --- | --- |
 | `gateway.example.test` | The host, either a DNS name or an IP address. |
 | `8080` | The port where the proxy accepts connections. |
-| `alice` and `secret` | Credentials for that upstream proxy. These are separate from your Magpie login. |
+| `alice` and `secret` | Credentials for that upstream proxy. These are separate from your Maglane login. |
 
-Magpie calls the combination of host, port, and exact credentials a **proxy
+Maglane calls the combination of host, port, and exact credentials a **proxy
 route**. Different credentials at the same host and port create different
 routes. A hostname route stays the same route when its DNS address changes.
 
@@ -65,20 +65,20 @@ A **scrape source** is a webpage containing proxy addresses. Fetching it can
 succeed even if every proxy on that page is dead. Manual import also supports
 hostnames and IPv6; automatic scraping currently extracts IPv4 routes only.
 
-A **judge** is a URL the checker visits through a proxy. Magpie compares the
+A **judge** is a URL the checker visits through a proxy. Maglane compares the
 response with the workspace's validation rule. It can measure response time
 and gather evidence about the route. The judge is a test destination, separate
 from the websites your application will use.
 
-A **rotating proxy** is a listener opened by Magpie. Your application connects
-to that stable host and port. Magpie selects an eligible upstream route and
+A **rotating proxy** is a listener opened by Maglane. Your application connects
+to that stable host and port. Maglane selects an eligible upstream route and
 forwards traffic through it. A rotator does not discover proxies or check one
 on demand for each request.
 
 ## Protocol is different from the target URL
 
 HTTP, HTTPS, SOCKS4, and SOCKS5 describe ways to talk to a proxy. TCP, QUIC,
-and HTTP/3 are transport choices supported in specific Magpie combinations.
+and HTTP/3 are transport choices supported in specific Maglane combinations.
 Start with TCP when learning the workflow; SOCKS requires it.
 
 An HTTP proxy can carry a connection to an HTTPS website using a CONNECT
@@ -95,7 +95,7 @@ Volumes retain data when containers are replaced.
 
 ```mermaid
 flowchart TD
-    accTitle: The services in a Magpie installation
+    accTitle: The services in a Maglane installation
     accDescr: The browser uses the Angular frontend. Its API requests reach one Go backend, which uses PostgreSQL, Redis, and remote services. Proxy clients connect to backend listener ports.
     Browser["Your browser"] -->|"localhost:5050"| Frontend["Frontend: Angular pages served by nginx"]
     Frontend -->|"/api requests through nginx"| Backend["Backend: one Go process"]
@@ -118,7 +118,7 @@ the inventory, not those lost measurements.
 
 | Question | Values | What it tells you |
 | --- | --- | --- |
-| Should Magpie manage this route actively? | Active, paused, archived | Lifecycle, chosen for this workspace. Only active management consumes active capacity. |
+| Should Maglane manage this route actively? | Active, paused, archived | Lifecycle, chosen for this workspace. Only active management consumes active capacity. |
 | Did it pass the applicable check? | Alive, dead, unknown | Health for this workspace's current settings. |
 | Can this rotator use it? | Eligible or excluded | Active state, matching successful TCP evidence, and the rotator's filters. |
 
@@ -136,5 +136,5 @@ the proxies' lifecycle, judges, settings, and check history next.
 
 </details>
 
-Next, [start Magpie](../getting-started/quick-start.md), then follow
+Next, [start Maglane](../getting-started/quick-start.md), then follow
 [your first proxy workflow](first-proxy.md).

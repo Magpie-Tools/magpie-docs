@@ -8,7 +8,7 @@ description: Configure cached IP location, network classification, and optional 
 The optional IPGeolocation.io plugin enriches public, literal proxy IPs with
 location and network data. Routes with different ports or credentials share
 one lookup when they use the same IP. It does not discover usable proxy routes
-or replace Magpie's protocol and health checks.
+or replace Maglane's protocol and health checks.
 
 ## Configure the plugin
 
@@ -27,8 +27,8 @@ VPN, proxy, and Tor observations, plus provider names and confidence when
 available. See the provider's [credit rules](https://ipgeolocation.io/documentation/credits-usage.html).
 Saving settings does not purchase credits or change the provider subscription.
 
-The daily budget is Magpie's own limit, independent of the provider account's
-remaining credits. Magpie reserves credits before each request, records the
+The daily budget is Maglane's own limit, independent of the provider account's
+remaining credits. Maglane reserves credits before each request, records the
 provider's `X-Credits-Charged` header, and conservatively counts requests whose
 billing outcome is unknown. Explicit unsuccessful HTTP responses release their
 reservation. Reservations and request deadlines survive backend restarts.

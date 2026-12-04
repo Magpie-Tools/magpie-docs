@@ -3,7 +3,7 @@
 Checker behavior combines global instance settings and settings owned by the
 active workspace.
 
-New to judges or protocols? Start with [How Magpie works](../learn/how-magpie-works.md).
+New to judges or protocols? Start with [How Maglane works](../learn/how-maglane-works.md).
 For request sharing, retry semantics, and workspace-specific verdicts, read
 [the backend checker chapter](../backend/checker.md).
 
@@ -76,7 +76,7 @@ changes. A higher rule can remove a protocol added by a lower rule, restore a
 removed protocol, or override shared settings.
 
 TCP supports HTTP, HTTPS, SOCKS4, and SOCKS5. QUIC and HTTP/3 checks currently
-support HTTP and HTTPS with HTTPS judges. SOCKS checks require TCP. Magpie rejects settings whose matching tag combinations
+support HTTP and HTTPS with HTTPS judges. SOCKS checks require TCP. Maglane rejects settings whose matching tag combinations
 could leave SOCKS using QUIC or HTTP/3. Timeouts
 accept 1 through 65535 ms and retries accept 0 through 255. Every retry is a
 request and uses one check from the workspace's monthly allowance (see
@@ -90,7 +90,7 @@ rule.
 
 Edits and tag assignments take effect at the next scheduled check. A check
 already running finishes with its captured settings. Changes do not reset
-failure streaks. If the resulting selection is empty, Magpie skips checking
+failure streaks. If the resulting selection is empty, Maglane skips checking
 without increasing the failure streak or taking a failure action. The managed
 proxy remains active and consumes workspace capacity.
 

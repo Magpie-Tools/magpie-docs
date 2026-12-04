@@ -5,7 +5,7 @@ description: Connect scraping, additive tags, checker rules, lifecycle actions, 
 
 # Build a pool that maintains itself
 
-Once one route works, automate discovery and decide what Magpie should do as
+Once one route works, automate discovery and decide what Maglane should do as
 routes change. This lesson uses a small research pool. Apply it in a workspace
 where you can experiment with sources and settings.
 
@@ -17,7 +17,7 @@ Leave **Requires JavaScript** off for a plain text list or static HTML. Enable
 it only if the page needs JavaScript to produce the list.
 
 New sources are eligible immediately. Read the last scrape outcome on the
-source's detail page. **Scraped** means Magpie found allowed proxies and
+source's detail page. **Scraped** means Maglane found allowed proxies and
 processed them. **No proxies found** means the fetch succeeded but extraction
 found no allowed routes. A page showing only hostnames or IPv6 will not supply
 routes to the current IPv4 scraper.

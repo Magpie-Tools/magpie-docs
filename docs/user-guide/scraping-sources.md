@@ -1,6 +1,6 @@
 # Scraping Sources
 
-Scrape sources are webpage URLs Magpie fetches to discover proxies.
+Scrape sources are webpage URLs Maglane fetches to discover proxies.
 
 To connect sources, tags, and checker rules into one workflow, follow
 [build a pool that maintains itself](../learn/automate-a-pool.md). Fetch status
@@ -99,9 +99,9 @@ proxies on private or reserved addresses found on them are dropped.
 ## Choose how a source is fetched
 
 Leave **Requires JavaScript** off for raw proxy lists and static HTML pages.
-Magpie fetches these sources over HTTP, with lower memory and CPU use.
+Maglane fetches these sources over HTTP, with lower memory and CPU use.
 
-Enable it for pages that need JavaScript to populate their proxy list. Magpie
+Enable it for pages that need JavaScript to populate their proxy list. Maglane
 renders those sources in Chromium. You can choose the setting when adding a
 batch of sources or change it in an individual source's detail page. Changes
 apply to the active workspace on the next scrape. Re-importing an existing

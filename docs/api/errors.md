@@ -5,7 +5,7 @@ description: "Interpret HTTP and GraphQL errors, decide when to retry, and recon
 # Error handling
 
 Check the HTTP status, response content type, and body before deciding what to
-retry. Magpie retains several response formats for compatibility. A client
+retry. Maglane retains several response formats for compatibility. A client
 that assumes every response is a JSON object will mishandle plain-text auth
 errors, empty responses, and JSON strings.
 
