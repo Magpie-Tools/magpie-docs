@@ -131,7 +131,7 @@ Create with POST and update with PUT:
   "name": "Operations webhook",
   "kind": "webhook",
   "enabled": true,
-  "target": "https://ops.example.test/magpie-alerts",
+  "target": "https://ops.example.test/maglane-alerts",
   "signing_secret": "replace-with-your-shared-secret"
 }
 ```
@@ -176,5 +176,17 @@ A newer event for the same incident/destination also prevents replaying the
 older event. Invalid retries return 400.
 
 Delivery is at least once. Webhook receivers should deduplicate using
-`X-Magpie-Delivery-ID` and verify the signature when configured. See
+`X-Maglane-Delivery-ID` and verify the signature when configured. See
 [webhook payloads and signatures](../user-guide/alerts.md#generic-webhook-payload).
+
+## Generic webhook headers
+
+| Header | Value |
+| --- | --- |
+| `Content-Type` | `application/json` |
+| `User-Agent` | `Maglane-Alerts/1` |
+| `X-Maglane-Delivery-ID` | Delivery identifier for deduplication. |
+| `X-Maglane-Signature` | HMAC-SHA256 signature for destinations with a signing secret. |
+
+Maglane also sends the deprecated `X-Magpie-Delivery-ID` and
+`X-Magpie-Signature` headers with the same values as their replacements.

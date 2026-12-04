@@ -22,15 +22,15 @@ images; it does not require Go or Angular build tools.
 
 ## Docker Compose stack
 
-| Service | Purpose | Default host access |
-| --- | --- | --- |
-| `frontend` | nginx serves Angular and forwards `/api` requests. | `http://localhost:5050`. |
-| `backend` | Go API, workers, jobs, rotating listeners. | API at `127.0.0.1:5656`. |
-| `postgres` | Durable resources and committed results. | Loopback `127.0.0.1:5434`. |
-| `redis` | Runtime queues, result handoff, coordination. | Loopback `127.0.0.1:8946`. |
-| `backend-volume-init` | One-time ownership repair for backend data/cache. | No application port; exits after success. |
-| `searxng` | Optional SearXNG instance for the [SearXNG plugin](../user-guide/searxng.md). Starts only with `COMPOSE_PROFILES=searxng`. | None; the backend uses `http://searxng:8080`. |
-| `searxng-config` | Writes the optional SearXNG settings before `searxng` starts. | No network; exits after success. |
+| Service | Container name | Purpose | Default host access |
+| --- | --- | --- | --- |
+| `frontend` | `maglane_frontend` | nginx serves Angular and forwards `/api` requests. | `http://localhost:5050`. |
+| `backend` | `maglane_backend` | Go API, workers, jobs, rotating listeners. | API at `127.0.0.1:5656`. |
+| `postgres` | `maglane_db` | Durable resources and committed results. | Loopback `127.0.0.1:5434`. |
+| `redis` | `maglane_redis` | Runtime queues, result handoff, coordination. | Loopback `127.0.0.1:8946`. |
+| `backend-volume-init` | Compose-generated | One-time ownership repair for backend data/cache. | No application port; exits after success. |
+| `searxng` | `maglane_searxng` | Optional SearXNG instance for the [SearXNG plugin](../user-guide/searxng.md). Starts only with `COMPOSE_PROFILES=searxng`. | None; the backend uses `http://searxng:8080`. |
+| `searxng-config` | Compose-generated | Writes the optional SearXNG settings before `searxng` starts. | No network; exits after success. |
 
 The backend also publishes rotating listener ports `20000-20100` over TCP and
 UDP. Use the specific allocated listener port for proxy clients. The UI and API
@@ -70,8 +70,8 @@ backups as described in [security](../operations/security.md).
 From the parent directory where you want the distribution checkout:
 
 ```bash
-git clone https://github.com/Magpie-Tools/magpie.git
-cd magpie
+git clone https://github.com/maglane-io/maglane.git
+cd maglane
 cp .env.example .env
 ```
 
@@ -99,19 +99,20 @@ that exited with code zero is expected.
 | `backend_browser_cache` | Chromium cache. | Avoiding repeated browser downloads/cache setup. It can be recreated. |
 | `searxng_config`, `searxng_cache` | Optional SearXNG settings and cache. | Nothing; both are rewritten or rebuilt on start. |
 
-Compose prefixes actual volume names with the project name. Preserve that
-project selection during updates and restores. Container replacement retains
+Compose prefixes actual volume names with the project name. A default new
+installation uses `maglane_*` volumes. Preserve the existing project selection
+during updates and restores. Container replacement retains
 named volumes; `docker compose down -v` removes them. Use
 [backup and recovery](../operations/backup-and-recovery.md) before a reset.
 
 ## Installer script notes
 
-Installers create a new `magpie` directory by default, ask for the stable proxy
+Installers create a new `maglane` directory by default, ask for the stable proxy
 encryption key, download both Compose files, migrate, and start the base stack.
 Downloading the production overlay does not automatically enable it.
 
-Common overrides include `MAGPIE_INSTALL_DIR`, component image/tag settings,
-`MAGPIE_REPO_OWNER`, `MAGPIE_REPO_NAME`, and `MAGPIE_REPO_REF`. See
+Common overrides include `MAGLANE_INSTALL_DIR`, component image/tag settings,
+`MAGLANE_REPO_OWNER`, `MAGLANE_REPO_NAME`, and `MAGLANE_REPO_REF`. See
 [environment variables](../reference/environment-variables.md#installerupdater-script-envs)
 for the distinction between installer inputs and backend environment.
 

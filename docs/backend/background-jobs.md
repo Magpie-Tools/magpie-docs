@@ -63,7 +63,7 @@ Delivery is another stage. Each instance runs ten alert delivery workers and
 claims PostgreSQL rows with `SKIP LOCKED`. Claim tokens prevent stale workers
 from recording outcomes for newer claims. Delivery retries up to four attempts.
 A crash after the receiver accepts a message can still cause a duplicate, so
-generic webhook receivers should deduplicate using `X-Magpie-Delivery-ID`.
+generic webhook receivers should deduplicate using `X-Maglane-Delivery-ID`.
 
 The email outbox also has per-instance delivery workers. Its housekeeping is
 leader-coordinated. Workspace invitations remain authoritative in PostgreSQL
@@ -93,10 +93,10 @@ PostgreSQL, Redis, memory, or outbound bandwidth, so measure the whole pipeline.
 
 Readiness detects dependency and queue-bootstrap problems. Job progress needs
 additional observation. Useful metric families include
-`magpie_leader_job_active`,
-`magpie_maintenance_last_success_timestamp_seconds`,
-`magpie_maintenance_failures_total`, and
-`magpie_statistics_replay_floor_timestamp_seconds`.
+`maglane_leader_job_active`,
+`maglane_maintenance_last_success_timestamp_seconds`,
+`maglane_maintenance_failures_total`, and
+`maglane_statistics_replay_floor_timestamp_seconds`.
 
 An active leader alone does not prove a job completed. Compare its last success,
 failures, backlog, and logs. An old pending stream entry can hold back replay
@@ -111,9 +111,9 @@ Any proposed per-check work needs a measured reason and review of its cost.
 
 </details>
 
-Read the source: [leadership helper](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/support/leadership.go),
-[alert evaluation](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/runtime/alerts.go),
-[email delivery](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/runtime/email_delivery.go),
-and [runtime startup](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/bootstrap/setup.go).
+Read the source: [leadership helper](https://github.com/maglane-io/maglane-backend/blob/main/internal/support/leadership.go),
+[alert evaluation](https://github.com/maglane-io/maglane-backend/blob/main/internal/alerts/evaluation.go),
+[email delivery](https://github.com/maglane-io/maglane-backend/blob/main/internal/mail/delivery.go),
+and [runtime startup](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/bootstrap/setup.go).
 
 Next: [code map and reading exercises](code-map.md).

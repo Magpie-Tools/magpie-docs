@@ -4,7 +4,7 @@ description: Share a workspace, choose member roles, manage invitations, and und
 
 # Workspaces
 
-A workspace is Magpie's resource, collaboration, capacity, and subscription boundary. Every account has at least one workspace. A workspace owns its managed proxies, tags, judges, scrape sources, rotators, operational settings, usage, and subscription.
+A workspace is Maglane's resource, collaboration, capacity, and subscription boundary. Every account has at least one workspace. A workspace owns its managed proxies, tags, judges, scrape sources, rotators, operational settings, usage, and subscription.
 
 Membership gives an account access to those resources; it does not make the member an owner of individual proxies or let the member contribute capacity.
 
@@ -12,7 +12,7 @@ Membership gives an account access to those resources; it does not make the memb
 
 Suppose you manage a proxy pool and want a colleague to inspect its health.
 
-1. Ask your colleague to register an account on the same Magpie installation.
+1. Ask your colleague to register an account on the same Maglane installation.
 2. Select the pool's workspace in the top bar and open **Workspace**.
 3. Under **Invite by email**, enter the colleague's account email and choose
    **Viewer**. Send the invitation. Use **Operator** instead if they need to
@@ -41,9 +41,9 @@ stateDiagram-v2
 
 ## Select a workspace
 
-Use the workspace selector in the top bar to change the active workspace. Magpie remembers the selection as your default workspace and reloads workspace-scoped data after the change.
+Use the workspace selector in the top bar to change the active workspace. Maglane remembers the selection as your default workspace and reloads workspace-scoped data after the change.
 
-API clients select a workspace with `X-Workspace-ID`. If the header is omitted, Magpie uses the account's default membership. See [Workspace API](../api/rest-workspaces.md).
+API clients select a workspace with `X-Workspace-ID`. If the header is omitted, Maglane uses the account's default membership. See [Workspace API](../api/rest-workspaces.md).
 
 ## Roles
 
@@ -65,14 +65,14 @@ Removing a member only revokes access. It does not change the workspace's subscr
 An existing owner first promotes another accepted member to **Owner** on the
 workspace page and saves the change. Confirm that the new owner can manage
 members. The former owner can then be demoted or removed by an authorized
-owner. Magpie blocks changes that would leave the workspace without an owner.
+owner. Maglane blocks changes that would leave the workspace without an owner.
 
 Global instance administration is separate from these roles. Being an instance
 administrator does not grant membership of every workspace.
 
 ## Invitations
 
-Workspace access starts as a pending invitation, not an immediate membership. The recipient must already have a Magpie account, and the invitation is bound to that account. There is no invitation link or bearer token that can be forwarded to another person.
+Workspace access starts as a pending invitation, not an immediate membership. The recipient must already have a Maglane account, and the invitation is bound to that account. There is no invitation link or bearer token that can be forwarded to another person.
 
 Owners can invite admins, operators, and viewers. Admins can invite operators and viewers. Only owners can include billing access. A workspace can have one pending invitation for each recipient account.
 
@@ -87,7 +87,7 @@ Invitations expire after seven days by default. Editing an invitation does not r
 
 ### Email notifications
 
-If SMTP is configured, Magpie automatically queues an email when an invitation is created and an "invitation changed" email when its role or billing access changes. Users cannot manually resend either message.
+If SMTP is configured, Maglane automatically queues an email when an invitation is created and an "invitation changed" email when its role or billing access changes. Users cannot manually resend either message.
 
 Email is only a notification channel. If SMTP is missing or the outbox cannot queue the message, the pending invitation remains available in `/invitations`. No email is sent when an invitation is accepted, declined, revoked, or expires.
 
@@ -101,11 +101,11 @@ Managed proxies have three lifecycle states:
 - **Paused**: stored, but not checked or available to rotators; does not consume active capacity.
 - **Archived**: retained for later recovery, but not checked or available to rotators; does not consume active capacity.
 
-When scrape sources or manual imports exceed a finite capacity limit, Magpie stores the overflow routes as paused with a capacity reason. Activating another route is rejected until capacity is available. A limit change or downgrade never deletes routes; startup reconciliation pauses the newest active overflow routes.
+When scrape sources or manual imports exceed a finite capacity limit, Maglane stores the overflow routes as paused with a capacity reason. Activating another route is rejected until capacity is available. A limit change or downgrade never deletes routes; startup reconciliation pauses the newest active overflow routes.
 
 The proxy list and dashboard total include active, paused, and archived proxies. For example, a workspace with a 20,000 active-route limit can store 70,000 scraped proxies, with 20,000 active and 50,000 paused for capacity. Use the workspace page to compare active routes with the limit, or filter the proxy list by lifecycle state.
 
-The workspace page shows active and stored route counts together with the current entitlement snapshot, warns above 80%, and explains when the activation limit has been reached. Self-hosted installations are unlimited by default. If the legacy global proxy limit is enabled, Magpie uses it to seed finite capacity for newly created and migrated workspaces; administrator exclusions still apply when the entitlement is created.
+The workspace page shows active and stored route counts together with the current entitlement snapshot, warns above 80%, and explains when the activation limit has been reached. Self-hosted installations are unlimited by default. If the legacy global proxy limit is enabled, Maglane uses it to seed finite capacity for newly created and migrated workspaces; administrator exclusions still apply when the entitlement is created.
 
 ### Capacity example
 
@@ -130,7 +130,7 @@ Each workspace has one subscription record and one capacity allowance. The model
 ### Check and scrape allowances
 
 A workspace does not have a fixed check interval. It has a monthly **check
-allowance** and a monthly **scrape allowance**. Magpie spreads what is left of
+allowance** and a monthly **scrape allowance**. Maglane spreads what is left of
 each allowance evenly over the rest of the calendar month (UTC):
 
 ```text
@@ -154,7 +154,7 @@ checks per cycle = active proxies × enabled protocols × average requests per t
   interval if that is longer. Scrapes are never more frequent than every 15
   minutes.
 - Adding proxies or protocols slows the cadence, and removing them speeds it up.
-  Magpie recalculates every minute, so heavy use early in the month slows the
+  Maglane recalculates every minute, so heavy use early in the month slows the
   rest of the month instead of using up the allowance early.
 - When an allowance is used up, the workspace's proxies or sources are not
   checked or scraped again until the next month. They stay active and keep
@@ -175,7 +175,7 @@ checks per cycle = active proxies × enabled protocols × average requests per t
   a workspace's proxies are not all checked at once. A new or reactivated
   proxy is first checked at its next scheduled time, not at once.
 - With an **Automatic** interval, one proxy's checks are not exactly the shown
-  interval apart. Magpie recalculates the interval every minute, so it keeps
+  interval apart. Maglane recalculates the interval every minute, so it keeps
   each proxy's check times fixed and only adds or drops some of them: two
   scheduled check times of one proxy are more than half and at most twice
   the interval apart, and average the interval.

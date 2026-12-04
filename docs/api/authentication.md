@@ -4,7 +4,7 @@ description: "Authenticate an account, discover workspace memberships, refresh t
 
 # Authentication
 
-Magpie uses JWT bearer tokens to authenticate accounts. The token proves who
+Maglane uses JWT bearer tokens to authenticate accounts. The token proves who
 is making a request; workspace membership determines which operational resources
 that account may access.
 
@@ -69,7 +69,7 @@ against their `{id}` value instead. See [workspace API](rest-workspaces.md).
 | `withWorkspaceOperator` | Membership with operator or higher access. |
 
 Route registration applies these checks in the backend's
-[`routes.go`](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/server/routes.go).
+[`routes.go`](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/server/routes.go).
 Other workspace handlers enforce their role-specific rules in the handler.
 
 ## Revocation behavior

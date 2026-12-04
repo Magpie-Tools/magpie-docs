@@ -41,7 +41,7 @@ Requires admin role. Returns full current global config.
 ## `GET /api/plugins/ipgeolocation/status` (admin)
 
 Returns `used_credits`, `daily_credit_limit`, `reset_at`, `next_request_at`,
-`last_checked_at`, and `last_error`. Usage is Magpie's local credit budget,
+`last_checked_at`, and `last_error`. Usage is Maglane's local credit budget,
 not the provider account balance. This endpoint reads local state and does not
 perform a provider lookup. Configure the plugin through the full global settings
 object's `plugins.ipgeolocation` field. See [IPGeolocation.io](../user-guide/ipgeolocation.md).
@@ -189,8 +189,8 @@ These routes are wrapped by observability protection:
 
 Example metrics families exposed by `/metrics`:
 
-- `magpie_http_requests_total`
-- `magpie_http_request_duration_seconds`
-- `magpie_auth_failures_total`
-- `magpie_rate_limit_blocks_total`
-- `magpie_rotating_proxy_errors_total`
+- `maglane_http_requests_total`
+- `maglane_http_request_duration_seconds`
+- `maglane_auth_failures_total`
+- `maglane_rate_limit_blocks_total`
+- `maglane_rotating_proxy_errors_total`

@@ -4,7 +4,7 @@ description: Prepare an isolated workload, run the performance gate, interpret l
 
 # Performance validation
 
-Magpie's capacity depends on active route count, check intervals, shared
+Maglane's capacity depends on active route count, check intervals, shared
 workspace ownership, response sizes, and storage throughput. A small successful
 installation does not establish how it behaves with millions of routes.
 Use this guide when releasing a backend change or sizing a deployment.
@@ -36,7 +36,7 @@ checks to run before expensive load validation.
 
 ## Prepare an isolated target
 
-Use a dedicated Magpie installation, PostgreSQL database, and Redis service.
+Use a dedicated Maglane installation, PostgreSQL database, and Redis service.
 The harness imports data and changes storage volume; queue regression fixtures
 can flush their configured database. Do not point them at a live installation.
 
@@ -54,13 +54,13 @@ Run the default capacity profile with `PROXY_QUEUE_ENCRYPT_CREDENTIALS=false`.
 If the deployment opts into queue encryption, repeat the same matrix with it
 enabled and report its measured capacity separately.
 
-From the `magpie` repository root, prepare the API target and token:
+From the `maglane` repository root, prepare the API target and token:
 
 ```bash
-export MAGPIE_BASE_URL=http://127.0.0.1:5656
-export MAGPIE_REGISTER_IF_MISSING=false
-read -rs -p 'Dedicated test account bearer token: ' MAGPIE_TOKEN
-export MAGPIE_TOKEN
+export MAGLANE_BASE_URL=http://127.0.0.1:5656
+export MAGLANE_REGISTER_IF_MISSING=false
+read -rs -p 'Dedicated test account bearer token: ' MAGLANE_TOKEN
+export MAGLANE_TOKEN
 ```
 
 The harness uses this account's default workspace. Confirm it is the workspace
@@ -68,16 +68,16 @@ whose dataset you prepared. To target an installer-created stack in another
 directory, also set the distribution harness inputs:
 
 ```bash
-export MAGPIE_COMPOSE_FILE=/absolute/path/to/installation/docker-compose.yml
-export MAGPIE_ENV_FILE=/absolute/path/to/installation/.env
+export MAGLANE_COMPOSE_FILE=/absolute/path/to/installation/docker-compose.yml
+export MAGLANE_ENV_FILE=/absolute/path/to/installation/.env
 ```
 
-See the [distribution harness README](https://github.com/Magpie-Tools/magpie/blob/master/scripts/perf/README.md)
+See the [distribution harness README](https://github.com/maglane-io/maglane/blob/master/scripts/perf/README.md)
 for suite-specific rates, virtual users, and fixture controls.
 
 ## Go and dependency upgrades
 
-Use the Go version declared in `magpie-backend/go.mod` and run the full backend
+Use the Go version declared in `maglane-backend/go.mod` and run the full backend
 checks described in [Testing](../contributing/testing.md). For before/after
 comparisons, run the plaintext queue decode, Redis dequeue/requeue, checker HTTP,
 and client-cache churn benchmarks from the harness README.
@@ -133,7 +133,7 @@ startup readiness or replace the unchanged recovery, smoke and load gates.
 
 ## Release gate procedure
 
-Run from the `magpie` distribution repository root:
+Run from the `maglane` distribution repository root:
 
 ```bash
 cd scripts/perf
@@ -201,8 +201,8 @@ Tune these to your hardware/profile and enforce them in CI/CD.
 
 Every suite in one gate run uses the same account. Provide one of:
 
-- `MAGPIE_TOKEN`
-- `MAGPIE_USER_EMAIL` and `MAGPIE_USER_PASSWORD`
+- `MAGLANE_TOKEN`
+- `MAGLANE_USER_EMAIL` and `MAGLANE_USER_PASSWORD`
 
 Without either, `run-gate.sh` registers a new account with a random password
 and saves its credentials to `perf-account.env` in the artifact directory. This
@@ -217,14 +217,14 @@ In that setup, pass backend logs to the drop-budget check:
 
 ```bash
 # terminal 1
-cd magpie-backend
-go run ./cmd/magpie 2>&1 | tee /tmp/magpie-backend.log
+cd maglane-backend
+go run ./cmd/maglane 2>&1 | tee /tmp/maglane-backend.log
 ```
 
 ```bash
 # terminal 2
-cd magpie/scripts/perf
-PERF_BACKEND_LOG_FILE=/tmp/magpie-backend.log ./run-gate.sh
+cd maglane/scripts/perf
+PERF_BACKEND_LOG_FILE=/tmp/maglane-backend.log ./run-gate.sh
 ```
 
 Drop-budget log source can be controlled with:
@@ -252,7 +252,7 @@ restore exercise. Use a representative 24-to-72-hour soak for release evidence. 
 and a short smoke run cannot establish that capacity or months of stability.
 
 For a reproducible local baseline, the distribution repository includes
-[`scripts/recovery`](https://github.com/Magpie-Tools/magpie/tree/master/scripts/recovery).
+[`scripts/recovery`](https://github.com/maglane-io/maglane/tree/master/scripts/recovery).
 It prepares one million authenticated routes shared across eight workspaces,
 runs controlled checker/scraper services, rehearses coordinated recovery into
 fresh volumes, and starts the corrected gate with telemetry. Its internal Docker
@@ -293,12 +293,12 @@ across instances.
 
 ### Real-service regression fixtures
 
-Set `MAGPIE_TEST_POSTGRES_DSN` and `MAGPIE_TEST_REDIS_URL` to disposable services
+Set `MAGLANE_TEST_POSTGRES_DSN` and `MAGLANE_TEST_REDIS_URL` to disposable services
 when running the backend regression suites. They cover partial pending stream
 recovery, duplicate usage accounting, rotator counts at 65,536 candidates,
 usage writes with one million routes, uptime selection with unrelated history,
 and source count coalescing.
-Set `MAGPIE_TEST_QUEUE_REDIS_URL` to a separate empty disposable Redis database
+Set `MAGLANE_TEST_QUEUE_REDIS_URL` to a separate empty disposable Redis database
 to exercise queue races against real Redis. That fixture flushes its database.
 These regressions include bulk requeue during an active check, imports from
 legacy and other configured shards, and statistics cancellation followed by
@@ -307,15 +307,15 @@ so connection-failure fixtures can override their addresses.
 
 ### Bulk deletion
 
-Bulk proxy deletion has a separate PostgreSQL regression. From `magpie-backend`,
+Bulk proxy deletion has a separate PostgreSQL regression. From `maglane-backend`,
 using an isolated test database:
 
 ```sh
-MAGPIE_TEST_BULK_DELETE_ROUTES=70000 \
+MAGLANE_TEST_BULK_DELETE_ROUTES=70000 \
   go test ./internal/database -run '^TestBulkProxyDeletion' -count=1 -v -timeout=10m
 ```
 
-Keep `MAGPIE_TEST_POSTGRES_DSN` set for this command. The fixture includes
+Keep `MAGLANE_TEST_POSTGRES_DSN` set for this command. The fixture includes
 41 overlapping sources, four checker rules, tagged overrides, and shared route
 ownership. It checks that source health refreshes once, orphan lookups stay
 within PostgreSQL's parameter limit, and counts remain correct after a later
@@ -353,8 +353,8 @@ results that exist only in memory.
 ### Asynchronous read models
 
 Reputation workers drain persisted requests continuously. Watch
-`magpie_proxy_reputation_refresh_pending` and
-`magpie_proxy_reputation_refresh_oldest_age_seconds` during sustained tests.
+`maglane_proxy_reputation_refresh_pending` and
+`maglane_proxy_reputation_refresh_oldest_age_seconds` during sustained tests.
 Tune worker count and batch size against database load. The defaults do not
 establish capacity for a tens-of-millions installation.
 

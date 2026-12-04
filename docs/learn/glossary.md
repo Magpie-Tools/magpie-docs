@@ -1,12 +1,12 @@
 ---
 title: Glossary
-description: Plain-language definitions of Magpie domain terms and the backend concepts used throughout the documentation.
+description: Plain-language definitions of Maglane domain terms and the backend concepts used throughout the documentation.
 ---
 
 # Glossary
 
 These terms have the same meaning in the user guides and backend lessons.
-The backend's [domain glossary](https://github.com/Magpie-Tools/magpie-backend/blob/main/CONTEXT.md)
+The backend's [domain glossary](https://github.com/maglane-io/maglane-backend/blob/main/CONTEXT.md)
 records the canonical resource vocabulary.
 
 ## Resources and access
@@ -33,7 +33,7 @@ records the canonical resource vocabulary.
 | Checker profile | Enabled proxy protocols and shared transport, timeout, and retries in Default or an Add/Replace tag rule. |
 | Effective checker settings | The result of combining workspace defaults and matching tag rules in priority order. |
 | Proxy protocol | The proxy behavior used for a check or upstream connection: HTTP, HTTPS, SOCKS4, or SOCKS5. |
-| Transport | How bytes travel. Magpie supports TCP, QUIC, and HTTP/3 in specified checker/listener combinations; SOCKS requires TCP. |
+| Transport | How bytes travel. Maglane supports TCP, QUIC, and HTTP/3 in specified checker/listener combinations; SOCKS requires TCP. |
 | Judge | A test URL reached through a proxy, with a workspace validation rule for its response. |
 | Check cycle | One scheduled route visit by a worker. It can contain several protocol/judge assignments and request retries. |
 | Check evidence | A result's verdict and configuration identity for a participating workspace. |
@@ -46,12 +46,12 @@ records the canonical resource vocabulary.
 
 | Term | Meaning |
 | --- | --- |
-| Scrape source | A webpage URL from which Magpie extracts proxy routes. |
+| Scrape source | A webpage URL from which Maglane extracts proxy routes. |
 | Source subscription | A workspace's use of a source, including its fetch mode and settings. |
 | Source tagging rule | Tags to add to accepted proxies found in future scrapes. Existing assignments remain until removed. |
 | Rotating proxy or rotator | A named workspace listener that selects upstream routes according to a policy. |
 | Listener | The host, port, protocol, and transport to which a proxy client connects. |
-| Upstream | The selected proxy through which Magpie forwards client traffic. |
+| Upstream | The selected proxy through which Maglane forwards client traffic. |
 | Rotator pool | Routes governed by one rotator's policy. The usable pool contains routes currently eligible for selection. |
 | CONNECT tunnel | A connection through an HTTP proxy that forwards bytes to a target, commonly for HTTPS. An established tunnel keeps its upstream. |
 | Alert rule | A workspace-owned threshold condition with optional delivery destinations. |
@@ -64,13 +64,13 @@ records the canonical resource vocabulary.
 | --- | --- |
 | Worker | A background routine that processes queued work. In Go, many run concurrently in one process. |
 | Queue | Runtime work waiting for its scheduled time, stored in Redis. |
-| Sorted set | A Redis collection whose numeric scores order entries. Magpie uses due times to schedule route checks. |
+| Sorted set | A Redis collection whose numeric scores order entries. Maglane uses due times to schedule route checks. |
 | Shard | One of several sorted sets used to distribute a large queue. |
 | Lease | A temporary claim on a route. Expiry lets another worker recover interrupted work. |
 | Fingerprint or route hash | A stable keyed identifier derived from host, port, and exact credentials. Current queue payloads store it for reuse. |
 | Runtime snapshot | Compiled settings held in memory so workers can resolve checks without loading tags and configuration for every route. |
 | Redis Stream | A sequence of result entries that consumers can claim, process, acknowledge, and replay. |
-| Acknowledgement | Recording that a stream entry has been handled. Magpie acknowledges successfully handled results after persistence. |
+| Acknowledgement | Recording that a stream entry has been handled. Maglane acknowledges successfully handled results after persistence. |
 | Transaction | A database unit whose changes commit together or roll back together. |
 | Idempotent ingestion | Replaying an identified result does not create duplicate committed history or counters. |
 | Read model | A derived table or cache shaped for reads, such as source totals or dashboard summaries. |

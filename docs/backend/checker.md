@@ -6,7 +6,7 @@ description: Understand compiled checker settings, shared outbound requests, per
 # The checker
 
 One scheduled cycle begins when a worker claims a route. It ends by completing
-or abandoning that lease. Inside the cycle, Magpie can run several protocol
+or abandoning that lease. Inside the cycle, Maglane can run several protocol
 checks and retries. A history row is not necessarily a whole cycle, and a
 cycle is not necessarily one network request.
 
@@ -151,9 +151,9 @@ evidence. Rotation and failure actions use the relevant workspace's verdicts.
 
 </details>
 
-Read the source: [worker and assignments](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/checker/thread_handler.go),
-[runtime snapshots](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/checkerconfig/cache.go),
-[failure tracking](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/checker/failure_tracker.go),
-and [ownership verification](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/checker/ownership_verifier.go).
+Read the source: [worker and assignments](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/checker/thread_handler.go),
+[runtime snapshots](https://github.com/maglane-io/maglane-backend/blob/main/internal/checkerconfig/cache.go),
+[failure tracking](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/checker/failure_tracker.go),
+and [ownership verification](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/checker/ownership_verifier.go).
 
 Next: [results, storage, and replay](results-and-storage.md).

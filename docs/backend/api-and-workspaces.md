@@ -101,8 +101,8 @@ whether the request selected the intended workspace.
 
 </details>
 
-Read the source: [route registration](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/server/routes.go),
-[workspace middleware](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/server/workspace_middleware.go),
-and the [resource glossary](https://github.com/Magpie-Tools/magpie-backend/blob/main/CONTEXT.md).
+Read the source: [route registration](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/server/routes.go),
+[workspace middleware](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/server/workspace_middleware.go),
+and the [resource glossary](https://github.com/maglane-io/maglane-backend/blob/main/CONTEXT.md).
 
 Next: [import and scraping](import-and-scraping.md).

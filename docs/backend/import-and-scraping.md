@@ -135,9 +135,9 @@ make reimport understandable, but the whole upload is not one transaction.
 
 </details>
 
-Read the source: [upload handler](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/app/server/route_proxy_handler.go),
-[ingestion](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/database/database_proxy_ingestion.go),
-[managed credential storage](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/database/proxy_access_credentials.go),
-and [scraper workers](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/scraper/thread_handler.go).
+Read the source: [upload handler](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/server/route_proxy_handler.go),
+[ingestion](https://github.com/maglane-io/maglane-backend/blob/main/internal/database/database_proxy_ingestion.go),
+[managed credential storage](https://github.com/maglane-io/maglane-backend/blob/main/internal/database/proxy_access_credentials.go),
+and [scraper workers](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/scraper/thread_handler.go).
 
 Next: [queue scheduling and leases](queue-and-leases.md).

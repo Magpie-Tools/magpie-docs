@@ -22,11 +22,11 @@ Example, using the [curl client variables](rest-overview.md#first-authenticated-
 
 ```bash
 curl --silent --show-error --fail-with-body \
-  -H "Authorization: Bearer $MAGPIE_TOKEN" \
-  -H "X-Workspace-ID: $MAGPIE_WORKSPACE_ID" \
+  -H "Authorization: Bearer $MAGLANE_TOKEN" \
+  -H "X-Workspace-ID: $MAGLANE_WORKSPACE_ID" \
   -F 'scrapeSourceTextarea=https://lists.example.test/proxies.txt' \
   -F 'fetch_mode=http' \
-  "$MAGPIE_ORIGIN/api/scrapingSources"
+  "$MAGLANE_ORIGIN/api/scrapingSources"
 ```
 
 Replace the reserved example URL with a permitted real source. Curl supplies

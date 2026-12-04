@@ -39,7 +39,7 @@ appears in PostgreSQL. Queue completion is separate from result persistence.
 ## Admission can wait, fall back, or drop
 
 Redis Streams are enabled by default. Producers append to
-`magpie:proxy_statistics:stream`; consumers share a group and buffer results.
+`maglane:proxy_statistics:stream`; consumers share a group and buffer results.
 The normal flush threshold is 5,000 results or a 15-second timer per worker.
 Recovered partial pending batches also flush before waiting for new traffic.
 
@@ -186,9 +186,9 @@ and acknowledged. Memory fallback has no equivalent restart replay path.
 
 </details>
 
-Read the source: [statistics admission and consumers](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/runtime/proxy_statistics.go),
-[transactional insertion](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/database/database_proxy_statistics_handl.go),
-[latest evidence](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/database/database_proxy_status_handler.go),
-and [stream maintenance](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/jobs/runtime/proxy_statistics_stream_maintenance.go).
+Read the source: [statistics admission and consumers](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/runtime/proxy_statistics.go),
+[transactional insertion](https://github.com/maglane-io/maglane-backend/blob/main/internal/database/database_proxy_statistics_handl.go),
+[latest evidence](https://github.com/maglane-io/maglane-backend/blob/main/internal/database/database_proxy_status_handler.go),
+and [stream maintenance](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/runtime/proxy_statistics_stream_maintenance.go).
 
 Next: [rotating traffic](rotation.md).

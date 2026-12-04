@@ -9,6 +9,13 @@ rules and most operational settings live in the application database instead.
 See [Configuration](./configuration.md) to choose the correct place to change
 behavior.
 
+## Renamed variables
+
+When a `MAGLANE_*` runtime, installer, updater, or deploy setting is unset, the
+corresponding `MAGPIE_*` name is accepted as a fallback. Test-only variables use
+`MAGLANE_TEST_*` exclusively. See [Upgrade to Maglane](../getting-started/upgrade-to-maglane.md)
+for the settings the updater preserves.
+
 ## Apply a setting {/* #apply-a-setting */}
 
 First identify who reads the variable:
@@ -70,13 +77,13 @@ Production mode can be inferred from any of:
 - `APP_ENV`
 - `ENVIRONMENT`
 - `GO_ENV`
-- `MAGPIE_ENV`
+- `MAGLANE_ENV`
 
 Values `prod` or `production` are treated as production.
 
 - `STRICT_SECRET_VALIDATION`: override strict startup validation for `JWT_SECRET` and `PROXY_ENCRYPTION_KEY`.
 - `DEVELOPMENT_FIXTURES` (default `false`): local development mode that keeps the API, checker settings, and dashboard snapshots available while skipping autonomous jobs and rotating listeners. API-created rotators are saved without opening TCP or UDP listeners. Restart with fixture mode disabled to activate them. Use with the [repeatable test dataset](../getting-started/local-development.md#restore-development-test-data) to preserve synthetic results. Production mode rejects `true`.
-- `MAGPIE_DEV_PASSWORD`: password used only by `go run ./cmd/seed-dev-data --reset` when it creates missing development accounts. Existing passwords remain unchanged. This variable is not needed by the backend server.
+- `MAGLANE_DEV_PASSWORD`: password used only by `go run ./cmd/seed-dev-data --reset` when it creates missing development accounts. Existing passwords remain unchanged. This variable is not needed by the backend server.
 
 ## API hardening
 
@@ -191,7 +198,7 @@ For an existing Sentinel deployment:
 
 | Variable | Meaning |
 | --- | --- |
-| `REDIS_MASTER_NAME` | Logical master name monitored by Sentinel. |
+| `REDIS_MASTER_NAME` | Logical master name monitored by Sentinel. The default is `maglane-master`. |
 | `REDIS_SENTINEL_ADDRS` | Comma-separated Sentinel `host:port` addresses reachable from the backend. |
 | `REDIS_SENTINEL_PASSWORD` | Authentication for the Sentinel servers. `REDIS_PASSWORD` is for the Redis data service. |
 
@@ -205,8 +212,8 @@ its connection settings separately.
 | --- | --- | --- |
 | `DB_HOST` | `localhost` | Fixed to service name `postgres`. An external DB requires an overlay changing this entry. |
 | `DB_PORT` | `5434` | Fixed to internal port `5432`; host publication is `127.0.0.1:5434`. |
-| `DB_NAME` | `magpie` | Also initializes the PostgreSQL database. |
-| `DB_USERNAME` | `magpie_user` | Also initializes the PostgreSQL role. |
+| `DB_NAME` | `maglane` | Also initializes the PostgreSQL database. |
+| `DB_USERNAME` | `maglane_user` | Also initializes the PostgreSQL role. Installers generate a role name of the form `maglane_<random>`. |
 | `DB_PASSWORD` | Empty | Falls back to `ChangeMeToAStrongDbPassword`. Replace before first initialization. |
 | `DB_SSLMODE` | `require` | Defaults to `disable` for the bundled private PostgreSQL connection. |
 | `DB_AUTO_MIGRATE` | Local `true`, production `false` | Explicitly `false` in the base stack and production overlay. |
@@ -240,11 +247,11 @@ stop all backend writers first and follow [Updating](../getting-started/updating
 
 Multi-instance identity:
 
-- `MAGPIE_INSTANCE_ID` (default hostname): stable identifier for backend instance ownership.
-- `MAGPIE_INSTANCE_ID_FILE`: optional file path fallback source for instance id.
-- `MAGPIE_INSTANCE_NAME` (default `MAGPIE_INSTANCE_ID`): human-readable instance label.
-- `MAGPIE_INSTANCE_REGION` (default `Unknown`): region label.
-- `MAGPIE_INSTANCE_SCOPE`: optional scope label.
+- `MAGLANE_INSTANCE_ID` (default hostname): stable identifier for backend instance ownership.
+- `MAGLANE_INSTANCE_ID_FILE`: optional file path fallback source for instance id.
+- `MAGLANE_INSTANCE_NAME` (default `MAGLANE_INSTANCE_ID`): human-readable instance label.
+- `MAGLANE_INSTANCE_REGION` (default `Unknown`): region label.
+- `MAGLANE_INSTANCE_SCOPE`: optional scope label.
 
 Optional HTTP/3 TLS files for rotating listeners:
 
@@ -285,8 +292,8 @@ current-health projections serve different purposes.
 | --- | --- | --- |
 | `PROXY_STATISTICS_INGEST_WORKERS` | `4` | Per-instance persistence workers, clamped to 1 through 32. |
 | `PROXY_STATISTICS_REDIS_STREAM_ENABLED` | `true` | Durable Redis stream path; disabling uses a volatile memory fallback. |
-| `PROXY_STATISTICS_REDIS_STREAM_KEY` | `magpie:proxy_statistics:stream` | Shared stream key. |
-| `PROXY_STATISTICS_REDIS_STREAM_GROUP` | `magpie:proxy_statistics:consumers` | Shared consumer group. |
+| `PROXY_STATISTICS_REDIS_STREAM_KEY` | `maglane:proxy_statistics:stream` | Shared stream key. |
+| `PROXY_STATISTICS_REDIS_STREAM_GROUP` | `maglane:proxy_statistics:consumers` | Shared consumer group. |
 | `PROXY_STATISTICS_REDIS_STREAM_MAXLEN` | `1000000` | Stream admission capacity. |
 | `PROXY_STATISTICS_REDIS_STREAM_OVERLOAD_POLICY` | `block` | Backpressure policy when capacity is exhausted. See the persistence chapter for supported policies. |
 | `PROXY_STATISTICS_TENANT_OVERLOAD_POLICIES` | Empty | Per-workspace overrides under the legacy variable name. |
@@ -346,8 +353,8 @@ instances. These settings apply per instance:
 | `READ_MODEL_REFRESH_MAX_BATCHES` | `4` | Maximum projection statements per normal pass, including reduced retries. Shutdown uses its existing overall drain deadline. |
 | `READ_MODEL_REFRESH_TIMEOUT_SECONDS` | `30` | Per-prefix deadline for background proxy-list refresh and its final source invalidation lookup. Unfinished pairs retry without repeating committed prefixes; this does not extend the overall shutdown deadline. |
 
-Monitor `magpie_proxy_reputation_refresh_pending` and
-`magpie_proxy_reputation_refresh_oldest_age_seconds` to check whether refresh
+Monitor `maglane_proxy_reputation_refresh_pending` and
+`maglane_proxy_reputation_refresh_oldest_age_seconds` to check whether refresh
 workers keep up with ingestion. These gauges describe the shared database
 backlog. Do not sum them across backend instances.
 
@@ -412,11 +419,11 @@ and performance-validation window.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `MAGPIE_BACKEND_IMAGE` | `kuuchen/magpie-backend` | Backend image repository. |
-| `MAGPIE_FRONTEND_IMAGE` | `kuuchen/magpie-frontend` | Frontend image repository. |
-| `MAGPIE_BACKEND_TAG` | Shared tag fallback | Backend component version. |
-| `MAGPIE_FRONTEND_TAG` | Shared tag fallback | Frontend component version. |
-| `MAGPIE_IMAGE_TAG` | `latest` | Compatibility fallback when a component tag is unset. |
+| `MAGLANE_BACKEND_IMAGE` | `maglane/backend` | Backend image repository. |
+| `MAGLANE_FRONTEND_IMAGE` | `maglane/frontend` | Frontend image repository. |
+| `MAGLANE_BACKEND_TAG` | Shared tag fallback | Backend component version. |
+| `MAGLANE_FRONTEND_TAG` | Shared tag fallback | Frontend component version. |
+| `MAGLANE_IMAGE_TAG` | `latest` | Compatibility fallback when a component tag is unset. |
 | `SEARXNG_IMAGE` | `searxng/searxng` | Optional SearXNG image repository. |
 | `SEARXNG_TAG` | `latest` | Optional SearXNG image tag. |
 
@@ -433,15 +440,29 @@ and [Updating](../getting-started/updating.md) for the normal workflows.
 
 | Variable | Purpose |
 | --- | --- |
-| `MAGPIE_INSTALL_DIR` | Installation directory selected by the helper. |
-| `MAGPIE_IMAGE_TAG` | Shared image tag when separate component tags are not set. |
-| `MAGPIE_BACKEND_TAG`, `MAGPIE_FRONTEND_TAG` | Component-specific tag overrides. |
-| `MAGPIE_REPO_OWNER`, `MAGPIE_REPO_NAME`, `MAGPIE_REPO_REF` | Distribution source used by script downloads, normally `Magpie-Tools`, `magpie`, `master`. |
-| `MAGPIE_COMPOSE_URL` | Override the downloaded base Compose file URL. |
-| `MAGPIE_PRODUCTION_COMPOSE_URL` | Override the downloaded production overlay URL. |
-| `MAGPIE_ENV_EXAMPLE_URL` | Override the downloaded example environment URL. |
-| `MAGPIE_FORCE` | Installer replacement override. `1` deletes an existing installation directory before installing. |
+| `MAGLANE_INSTALL_DIR` | Installation directory selected by the helper. New installations default to `maglane/`. |
+| `MAGLANE_IMAGE_TAG` | Shared image tag when separate component tags are not set. |
+| `MAGLANE_BACKEND_TAG`, `MAGLANE_FRONTEND_TAG` | Component-specific tag overrides. |
+| `MAGLANE_REPO_OWNER`, `MAGLANE_REPO_NAME`, `MAGLANE_REPO_REF` | Distribution source used by script downloads, normally `maglane-io`, `maglane`, `master`. |
+| `MAGLANE_COMPOSE_URL` | Override the downloaded base Compose file URL. |
+| `MAGLANE_PRODUCTION_COMPOSE_URL` | Override the downloaded production overlay URL. |
+| `MAGLANE_ENV_EXAMPLE_URL` | Override the downloaded example environment URL. |
+| `MAGLANE_FORCE` | Installer replacement override. `1` deletes an existing installation directory before installing. |
 
-Use the update helper for an existing installation. `MAGPIE_FORCE=1` is a
+Use the update helper for an existing installation. `MAGLANE_FORCE=1` is a
 replacement operation that can remove installation configuration and files;
 it is not the routine way to resolve an update problem.
+
+## Pages publishing
+
+These settings control the docs deployment script and the Pages publisher
+from the distribution repository.
+
+| Variable | Purpose |
+| --- | --- |
+| `MAGLANE_DISTRIBUTION_REPO` | Local distribution checkout. The docs script looks for `../maglane` by default, then falls back to `../magpie`. |
+| `MAGLANE_PAGES_REMOTE` | Git remote for the Pages branch. |
+| `MAGLANE_PAGES_BRANCH` | Branch for the published site. |
+| `MAGLANE_PAGES_WORKTREE` | Path to the local Pages worktree. |
+| `MAGLANE_DEPLOY_DRY_RUN` | Set to `1` to validate the build without updating the publishing branch. |
+| `MAGLANE_DEPLOY_PUSH` | Set to `0` to commit the result locally without pushing it. |

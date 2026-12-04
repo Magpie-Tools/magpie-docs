@@ -1,6 +1,6 @@
 # Runtime Jobs
 
-Magpie starts several long-running routines on backend startup.
+Maglane starts several long-running routines on backend startup.
 
 For the guided explanation of coordination and replicas, see
 [background jobs](../backend/background-jobs.md). This reference records the
@@ -127,8 +127,8 @@ next scan so new evidence cannot indefinitely postpone older invalidations.
 Dirty workspace namespaces and current legacy, default, and tag-override
 evidence remain protected; history retention keeps their referenced checks.
 
-Monitor `magpie_leader_job_active`, `magpie_maintenance_last_success_timestamp_seconds`,
-`magpie_maintenance_failures_total`, and `magpie_statistics_replay_floor_timestamp_seconds`.
+Monitor `maglane_leader_job_active`, `maglane_maintenance_last_success_timestamp_seconds`,
+`maglane_maintenance_failures_total`, and `maglane_statistics_replay_floor_timestamp_seconds`.
 An old pending event delays ledger retirement.
 
 Minute sweeps expire DNS/robots caches, bounded to 20,000/2,000 entries. Public-IP

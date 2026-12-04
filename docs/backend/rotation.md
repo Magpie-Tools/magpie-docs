@@ -15,20 +15,23 @@ listener ports so creation can choose a usable instance.
 ```mermaid
 flowchart LR
     accTitle: The two sides of a rotator
-    accDescr: A client speaks the listener protocol and transport to Magpie. Magpie connects to the selected proxy using the upstream protocol over TCP.
-    Client["Your application"] -->|"listener protocol + transport"| Listener["Magpie listener"]
+    accDescr: A client speaks the listener protocol and transport to Maglane. Maglane connects to the selected proxy using the upstream protocol over TCP.
+    Client["Your application"] -->|"listener protocol + transport"| Listener["Maglane listener"]
     Listener -->|"upstream proxy protocol over TCP"| Upstream["Selected proxy route"]
     Upstream --> Target["Your target"]
 ```
 
-Listener protocol describes how a client talks to Magpie. Upstream protocol
-describes how Magpie talks to the chosen proxy. They can differ. Upstream
+Listener protocol describes how a client talks to Maglane. Upstream protocol
+describes how Maglane talks to the chosen proxy. They can differ. Upstream
 connections currently use TCP even when the listener accepts QUIC or HTTP/3.
 SOCKS listeners require TCP.
 
-Listener credentials protect access to Magpie. Stored upstream credentials
-authenticate Magpie to the selected route. Neither credential pair is the
+Listener credentials protect access to Maglane. Stored upstream credentials
+authenticate Maglane to the selected route. Neither credential pair is the
 user account's dashboard password.
+
+The HTTP proxy authentication realm and `Proxy-Agent` header both use
+`Maglane Rotator`.
 
 ## Selection uses current committed evidence
 
@@ -104,9 +107,9 @@ checker evidence does not meet that requirement.
 
 </details>
 
-Read the source: [listener manager](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/rotatingproxy/manager.go),
-[selection transaction](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/database/database_rotating_proxy_handler.go),
-and [forwarding handlers](https://github.com/Magpie-Tools/magpie-backend/blob/main/internal/rotatingproxy/handler.go).
+Read the source: [listener manager](https://github.com/maglane-io/maglane-backend/blob/main/internal/rotatingproxy/manager.go),
+[selection transaction](https://github.com/maglane-io/maglane-backend/blob/main/internal/database/database_rotating_proxy_handler.go),
+and [forwarding handlers](https://github.com/maglane-io/maglane-backend/blob/main/internal/rotatingproxy/handler.go).
 The [rotator API](../api/rest-rotating-proxies.md) documents payloads and errors.
 
 Next: [background jobs and replicas](background-jobs.md).

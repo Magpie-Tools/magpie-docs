@@ -30,10 +30,10 @@ import a local text file with one route per line:
 
 ```bash
 curl --silent --show-error --fail-with-body \
-  -H "Authorization: Bearer $MAGPIE_TOKEN" \
-  -H "X-Workspace-ID: $MAGPIE_WORKSPACE_ID" \
+  -H "Authorization: Bearer $MAGLANE_TOKEN" \
+  -H "X-Workspace-ID: $MAGLANE_WORKSPACE_ID" \
   -F 'file=@proxies.txt' \
-  "$MAGPIE_ORIGIN/api/addProxies"
+  "$MAGLANE_ORIGIN/api/addProxies"
 ```
 
 Let curl set multipart `Content-Type` and its boundary. Do not send the input
@@ -159,7 +159,7 @@ Response:
 }
 ```
 
-The `ip` response property keeps its existing name for API compatibility. Its value is the canonical route host, which may be a DNS hostname, IPv4 address, or IPv6 address. Country, estimated type, AbuseIPDB data, and IP blacklist matching are unavailable for hostname routes because Magpie does not resolve changing gateway answers into stored identity data.
+The `ip` response property keeps its existing name for API compatibility. Its value is the canonical route host, which may be a DNS hostname, IPv4 address, or IPv6 address. Country, estimated type, AbuseIPDB data, and IP blacklist matching are unavailable for hostname routes because Maglane does not resolve changing gateway answers into stored identity data.
 
 Proxy list rows include `health_known`. When false, the current effective
 checker settings have no applicable evidence; `alive: false` then means unknown

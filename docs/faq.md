@@ -2,13 +2,15 @@
 
 ## Where should I start if I have never used a proxy manager?
 
-Follow [Learn Magpie in an afternoon](learn/index.md). It introduces the parts,
+Follow [Learn Maglane in an afternoon](learn/index.md). It introduces the parts,
 walks through one route, then explains automation and troubleshooting. The
 [backend section](backend/index.md) continues into the implementation.
 
-## Does installing Magpie give me a working proxy pool?
+<span id="does-installing-magpie-give-me-a-working-proxy-pool" />
 
-Magpie manages routes you import or discover from sources. Installation does
+## Does installing Maglane give me a working proxy pool?
+
+Maglane manages routes you import or discover from sources. Installation does
 not supply a guaranteed working pool. Use your own allowed proxy for the
 [first live workflow](learn/first-proxy.md). Development fixtures provide
 simulated UI data and do not run live checking or rotation.
@@ -27,7 +29,9 @@ committed check evidence. Unknown can mean a scheduled check has not run,
 no eligible judge/protocol exists, or settings changed and need new evidence.
 Use the [diagnostic workflow](learn/observe-and-troubleshoot.md).
 
-## Is Magpie multi-user?
+<span id="is-magpie-multi-user" />
+
+## Is Maglane multi-user?
 
 Yes. Accounts join workspaces through memberships with owner, admin, operator,
 or viewer roles. Workspaces own the operational resources and capacity.
@@ -51,7 +55,9 @@ Yes for manual import, storage, checking, filtering, blacklists, export, and rot
 
 Yes. Manual imports accept entries such as `gateway.provider.example:8080`, including the same credential forms as IP routes. The hostname remains the route identity when DNS answers change. Checking, search, export, and rotating proxies support it. IP blacklists, GeoLite, and AbuseIPDB do not resolve hostname routes, and scraping remains IPv4-only.
 
-## Does Magpie support both REST and GraphQL?
+<span id="does-magpie-support-both-rest-and-graphql" />
+
+## Does Maglane support both REST and GraphQL?
 
 Yes. REST endpoints are under `/api/*` and GraphQL is at `/api/graphql`.
 
@@ -62,7 +68,7 @@ Previously encrypted proxy secrets cannot be decrypted. Store this key securely 
 ## Are proxy hosts encrypted in PostgreSQL?
 
 No. PostgreSQL stores the canonical proxy host in plaintext and keeps a native
-`inet` projection for literal IP routes so Magpie can run subnet and blacklist
+`inet` projection for literal IP routes so Maglane can run subnet and blacklist
 range queries. Proxy usernames and passwords use application-level encryption.
 Protect proxy hosts through database access controls, private networking, and
 encrypted storage and backups.

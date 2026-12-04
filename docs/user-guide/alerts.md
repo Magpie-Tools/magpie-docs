@@ -4,7 +4,7 @@ description: Create a first alert, choose a measurement and scope, understand in
 
 # Alerts
 
-Open **Alerts** in the sidebar to monitor a rotating proxy's upstream pool or your whole workspace. Rules are opt-in. Creating a rule starts evaluation; Magpie does not create rules or send alert messages automatically for existing workspaces.
+Open **Alerts** in the sidebar to monitor a rotating proxy's upstream pool or your whole workspace. Rules are opt-in. Creating a rule starts evaluation; Maglane does not create rules or send alert messages automatically for existing workspaces.
 
 ## Create your first rule
 
@@ -16,12 +16,12 @@ A useful first alert reports when a rotating pool becomes empty.
 3. Choose **Usable routes**, set the minimum to `1`, and attach the destination.
 4. Save the enabled rule. Review its latest measurement and status after the
    next evaluation. With no destinations attached, incidents still appear in
-   Magpie.
+   Maglane.
 5. When a sustained breach opens an incident, inspect its delivery outcome.
    When the pool recovers for two healthy minutes, check for the recovery message.
 
 A count of `1` is healthy for this rule. A count of `0` breaches it. **Unknown**
-means Magpie cannot make that decision yet; it does not mean zero.
+means Maglane cannot make that decision yet; it does not mean zero.
 
 Choose the scope to match the decision you want to make:
 
@@ -47,7 +47,7 @@ Supported destinations are:
 
 Give each destination a recognizable name, such as `Operations mailbox` or `Production Discord`. Saved addresses, webhook URLs, and signing secrets are hidden. When editing, leave the target or secret blank to keep the saved value. The signing-secret checkbox removes a saved secret explicitly. A destination's channel cannot change; create a new destination for a different channel.
 
-Webhook delivery follows Magpie's outbound network policy. Private, loopback, link-local, and reserved addresses are blocked by default, including after DNS resolution. Redirects are rejected. Self-hosted operators can explicitly set `ALLOW_PRIVATE_NETWORK_EGRESS=true` to allow internal destinations and HTTP generic webhooks. That setting also affects other outbound application requests.
+Webhook delivery follows Maglane's outbound network policy. Private, loopback, link-local, and reserved addresses are blocked by default, including after DNS resolution. Redirects are rejected. Self-hosted operators can explicitly set `ALLOW_PRIVATE_NETWORK_EGRESS=true` to allow internal destinations and HTTP generic webhooks. That setting also affects other outbound application requests.
 
 Changing or disabling a destination cancels its queued messages. Messages already in transit may finish. Rules can record incidents with no attached destinations.
 
@@ -86,9 +86,9 @@ Usable counts use current effective checker settings, just as rotation does. The
 
 ## Follow an incident
 
-Magpie evaluates enabled rules every minute. A breach must remain observed for two minutes before opening an incident. Recovery likewise requires two healthy minutes. Missing data and gaps in evaluation interrupt either timer.
+Maglane evaluates enabled rules every minute. A breach must remain observed for two minutes before opening an incident. Recovery likewise requires two healthy minutes. Missing data and gaps in evaluation interrupt either timer.
 
-Magpie evaluates a workspace's rules together and shares repeated measurements. If a pass reaches its deadline, workspaces that have waited longer go first on the next pass. A failed or interrupted attempt does not count toward the two-minute timer.
+Maglane evaluates a workspace's rules together and shares repeated measurements. If a pass reaches its deadline, workspaces that have waited longer go first on the next pass. A failed or interrupted attempt does not count toward the two-minute timer.
 
 Success-rate rules need at least 20 attributed attempts in the window. Latency rules need at least 20 successful attempts. Too few samples, missing current evidence, unapplied checker settings, and measurement-query failures produce **Unknown**. Unknown neither opens a threshold incident nor reports recovery for an open one.
 
@@ -130,7 +130,7 @@ Each backend instance sends up to ten messages concurrently and keeps draining q
 
 Opening and recovery messages are ordered for each incident and destination. After fixing a destination or sender configuration, an admin can retry the latest failed message if the destination is enabled and the rule has not changed. An older opening cannot be retried once a newer recovery message exists.
 
-Delivery is at least once. A crash after the receiver accepts a message but before Magpie records success can produce a duplicate. Generic webhook receivers should deduplicate using `X-Magpie-Delivery-ID`.
+Delivery is at least once. A crash after the receiver accepts a message but before Maglane records success can produce a duplicate. Generic webhook receivers should deduplicate using `X-Maglane-Delivery-ID`.
 
 ### Diagnose an unsent notification
 
@@ -171,6 +171,7 @@ for SMTP checks and [Alerts API](../api/rest-alerts.md) for retry requirements.
 
 `event` is `opened` or `recovered`. `rotator_id` is null for whole-workspace rules. `measurement_scope` is `current_routing_eligibility` for usable counts, `workspace_checks` for whole-workspace checker metrics, or `workspace_protocol_tcp_checks` for rotator checker metrics. Rotator events also identify their upstream `protocol`.
 
-For signed destinations, verify `X-Magpie-Signature` as `sha256=` followed by the lowercase hexadecimal HMAC-SHA256 of the exact raw body, using the configured secret. Use a constant-time comparison. Headers also include `Content-Type: application/json` and `X-Magpie-Delivery-ID`.
+For signed destinations, verify `X-Maglane-Signature` as `sha256=` followed by the lowercase hexadecimal HMAC-SHA256 of the exact raw body, using the configured secret. Use a constant-time comparison. Headers also include `Content-Type: application/json` and `X-Maglane-Delivery-ID`.
 
-See [Alerts API](../api/rest-alerts.md) for rule and destination management.
+See [generic webhook headers](../api/rest-alerts.md#generic-webhook-headers)
+and the [Alerts API](../api/rest-alerts.md) for rule and destination management.

@@ -21,13 +21,13 @@ long-running checker capacity.
 
 ## Backend
 
-Use the Go version declared by `magpie-backend/go.mod`. From that repository:
+Use the Go version declared by `maglane-backend/go.mod`. From that repository:
 
 ```bash
 go test ./... -count=1
 go test -race ./... -count=1
 go vet ./...
-go build ./cmd/magpie
+go build ./cmd/maglane
 ```
 
 All four checks are required before merging queue or checker changes. Keep
@@ -51,21 +51,21 @@ Use disposable services with these variables:
 
 | Variable | Used for |
 | --- | --- |
-| `MAGPIE_TEST_POSTGRES_DSN` | PostgreSQL storage and integration fixtures. |
-| `MAGPIE_TEST_REDIS_URL` | Statistics, startup, recovery, and coordination fixtures. |
-| `MAGPIE_TEST_QUEUE_REDIS_URL` | Queue concurrency fixtures in a separate empty Redis database. |
+| `MAGLANE_TEST_POSTGRES_DSN` | PostgreSQL storage and integration fixtures. |
+| `MAGLANE_TEST_REDIS_URL` | Statistics, startup, recovery, and coordination fixtures. |
+| `MAGLANE_TEST_QUEUE_REDIS_URL` | Queue concurrency fixtures in a separate empty Redis database. |
 
 For example, after starting isolated PostgreSQL and Redis services:
 
 ```bash
-export MAGPIE_TEST_POSTGRES_DSN='host=127.0.0.1 port=15432 user=magpie_test password=magpie_test dbname=magpie_test sslmode=disable'
-export MAGPIE_TEST_REDIS_URL='redis://127.0.0.1:16379/14'
-export MAGPIE_TEST_QUEUE_REDIS_URL='redis://127.0.0.1:16379/13'
+export MAGLANE_TEST_POSTGRES_DSN='host=127.0.0.1 port=15432 user=maglane_test password=maglane_test dbname=maglane_test sslmode=disable'
+export MAGLANE_TEST_REDIS_URL='redis://127.0.0.1:16379/14'
+export MAGLANE_TEST_QUEUE_REDIS_URL='redis://127.0.0.1:16379/13'
 unset REDIS_URL redisUrl
 go test ./... -count=1
 ```
 
-The ports and credentials above are fixture examples, not Magpie's normal
+The ports and credentials above are fixture examples, not Maglane's normal
 installation ports. Queue fixtures flush their selected Redis database. Keep
 all test databases separate from a running installation and from one another.
 Unsetting ordinary Redis URLs lets connection-failure fixtures select their
@@ -73,14 +73,14 @@ own addresses. Follow any package-specific fixture setup in the tests.
 
 Start with a focused regression while editing, then run required broader
 checks once it passes. Some shutdown integration tests accept a prebuilt
-backend through `MAGPIE_TEST_BACKEND_BINARY`; CI builds a race-instrumented
+backend through `MAGLANE_TEST_BACKEND_BINARY`; CI builds a race-instrumented
 binary before its race suite. See the
-[backend CI definition](https://github.com/Magpie-Tools/magpie-backend/blob/main/.github/workflows/ci.yml)
+[backend CI definition](https://github.com/maglane-io/maglane-backend/blob/main/.github/workflows/ci.yml)
 for that setup.
 
 ## Frontend
 
-From `magpie-frontend`:
+From `maglane-frontend`:
 
 ```bash
 npm ci
@@ -95,7 +95,7 @@ controls, and permissions.
 
 ## Documentation
 
-From `magpie-docs`:
+From `maglane-docs`:
 
 ```bash
 npm ci
@@ -111,7 +111,7 @@ against the owning code. See [documentation maintenance](docs.md).
 
 ## Distribution and release work
 
-From `magpie`, CI validates Compose and script regressions:
+From `maglane`, CI validates Compose and script regressions:
 
 ```bash
 docker compose --env-file .env.example -f docker-compose.yml -f docker-compose.production.yml config --quiet
