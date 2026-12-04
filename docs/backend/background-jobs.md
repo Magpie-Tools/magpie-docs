@@ -112,8 +112,8 @@ Any proposed per-check work needs a measured reason and review of its cost.
 </details>
 
 Read the source: [leadership helper](https://github.com/maglane-io/maglane-backend/blob/main/internal/support/leadership.go),
-[alert evaluation](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/runtime/alerts.go),
-[email delivery](https://github.com/maglane-io/maglane-backend/blob/main/internal/jobs/runtime/email_delivery.go),
+[alert evaluation](https://github.com/maglane-io/maglane-backend/blob/main/internal/alerts/evaluation.go),
+[email delivery](https://github.com/maglane-io/maglane-backend/blob/main/internal/mail/delivery.go),
 and [runtime startup](https://github.com/maglane-io/maglane-backend/blob/main/internal/app/bootstrap/setup.go).
 
 Next: [code map and reading exercises](code-map.md).
