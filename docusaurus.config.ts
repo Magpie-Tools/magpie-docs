@@ -31,6 +31,7 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  clientModules: ['./src/fonts.ts'],
 
   plugins: [
     [
@@ -75,7 +76,7 @@ const config: Config = {
       // these built-in themes only apply to the stock renderer.
       theme: {light: 'neutral', dark: 'dark'},
       options: {
-        fontFamily: 'system-ui, sans-serif',
+        fontFamily: "'Geist Variable', 'Segoe UI', sans-serif",
         // Wider labels and tighter spacing keep long top-down flowcharts
         // readable without scrolling past one or two steps at a time.
         flowchart: {
@@ -102,7 +103,7 @@ const config: Config = {
       },
     },
     navbar: {
-      title: 'Maglane Docs',
+      title: 'Maglane',
       logo: {
         alt: 'Maglane Docs Logo',
         src: 'img/maglane-logo.svg',

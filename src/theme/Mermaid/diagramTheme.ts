@@ -4,7 +4,7 @@
  * sequence, state) stays consistent. Values must be hex: Mermaid adjusts them.
  */
 const shared = {
-  fontFamily: 'system-ui, sans-serif',
+  fontFamily: "'Geist Variable', 'Segoe UI', sans-serif",
   fontSize: '15px',
   // No glow or gradient behind nodes; the borders carry the shapes.
   dropShadow: 'none',
@@ -14,7 +14,7 @@ const shared = {
 const light = {
   ...shared,
   darkMode: false,
-  background: '#ffffff',
+  background: '#fafafa',
   mainBkg: '#eef5f1',
   primaryColor: '#eef5f1',
   primaryBorderColor: '#9dbcac',
@@ -27,7 +27,7 @@ const light = {
   textColor: '#182b22',
   clusterBkg: '#f6f9f7',
   clusterBorder: '#c6d6cd',
-  edgeLabelBackground: '#ffffff',
+  edgeLabelBackground: '#fafafa',
   noteBkgColor: '#fbf6e8',
   noteBorderColor: '#e0cf9f',
   noteTextColor: '#3d3523',
@@ -58,7 +58,7 @@ const light = {
 const dark = {
   ...shared,
   darkMode: true,
-  background: '#242526',
+  background: '#171717',
   mainBkg: '#1f3229',
   primaryColor: '#1f3229',
   primaryBorderColor: '#41715b',
@@ -71,7 +71,7 @@ const dark = {
   textColor: '#e6eeea',
   clusterBkg: '#2a2c2b',
   clusterBorder: '#454e49',
-  edgeLabelBackground: '#242526',
+  edgeLabelBackground: '#171717',
   noteBkgColor: '#3a3424',
   noteBorderColor: '#6d5f38',
   noteTextColor: '#eee5cb',

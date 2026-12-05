@@ -1,0 +1,94 @@
+@media (min-width: 997px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--doc-sidebar-width);
+    height: 100%;
+    padding-top: var(--ifm-navbar-height);
+  }
+
+  .sidebarHidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.brand {
+  display: flex;
+  flex: 0 0 auto;
+  height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--docs-line);
+  color: var(--docs-text);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--docs-text);
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 24px;
+  height: 24px;
+}
+
+.brandTitle {
+  font-weight: 700;
+}
+
+.brandSuffix {
+  margin-left: -4px;
+  color: var(--docs-text-3);
+  font-weight: 500;
+}
+
+.foot {
+  display: flex;
+  flex: 0 0 auto;
+  height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  border-top: 1px solid var(--docs-line);
+}
+
+.footLink {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--docs-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footLink:hover {
+  background: var(--docs-hover);
+  color: var(--docs-text);
+  text-decoration: none;
+}
+
+.footToggle button {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--docs-text-2);
+}
+
+.footToggle button:hover {
+  background: var(--docs-hover);
+  color: var(--docs-text);
+}
+
+/* Desktop only; phones use the top bar and its drawer. */
+@media (max-width: 996px) {
+  .brand,
+  .foot {
+    display: none;
+  }
+}
